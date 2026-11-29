@@ -338,6 +338,70 @@ def deqar(report: dict) -> None:
                 log(f"  parse failed: {exc}")
 
 
+# ---------------------------------------------------------------------------
+# 5. ECHE holders and European Universities alliances
+# ---------------------------------------------------------------------------
+
+def eche(report: dict) -> None:
+    log("== ECHE holders 2021-2027")
+    d = RAW / "eche"
+    d.mkdir(exist_ok=True)
+    page = "https://erasmus-plus.ec.europa.eu/resources-and-tools/documents-and-guidelines/higher-education-institutions-holding-an-eche-2021-2027"
+    urls = links_on_page(page, r"\.xlsx")
+    urls = [u for u in urls if "Accredited" in u or "ECHE" in u.upper()] or urls
+    log(f"  candidates: {urls}")
+    for u in urls[:1]:
+        dest = d / "eche_2021_2027.xlsx"
+        if fetch(u, dest):
+            xls = pd.ExcelFile(dest, engine="calamine")
+            frames = []
+            for sh in xls.sheet_names:
+                raw = pd.read_excel(dest, sheet_name=sh, engine="calamine", header=None, dtype=str)
+                # header row = first row with >= 4 non-empty cells containing 'Erasmus' or 'OID'
+                hdr = 0
+                for i in range(min(30, len(raw))):
+                    row = " ".join(str(x) for x in raw.iloc[i].tolist())
+                    if re.search(r"erasmus|oid|pic|organisation|name", row, re.I) and raw.iloc[i].notna().sum() >= 3:
+                        hdr = i
+                        break
+                df = pd.read_excel(dest, sheet_name=sh, engine="calamine", header=hdr, dtype=str)
+                df["source_sheet"] = sh
+                frames.append(df)
+            df = pd.concat(frames, ignore_index=True)
+            profile(df, "eche_2021_2027", report)
+            save_parquet(df, "eche_2021_2027")
+
+
+def alliances(report: dict) -> None:
+    log("== European Universities alliances (NEOLAIA open data)")
+    d = RAW / "alliances"
+    d.mkdir(exist_ok=True)
+    for pkg in ("universities-of-european-alliances", "european-university-alliances"):
+        try:
+            r = requests.get(f"https://data.neolaiacampus.eu/api/3/action/package_show?id={pkg}", headers=UA, timeout=60)
+            res = r.json()["result"]["resources"]
+        except Exception as exc:  # noqa: BLE001
+            log(f"  CKAN failed for {pkg}: {exc}")
+            continue
+        # newest resource first (by name / created)
+        res = sorted(res, key=lambda x: x.get("created", ""), reverse=True)
+        for x in res:
+            url = x.get("url", "")
+            if not re.search(r"\.(csv|xlsx)$", url, re.I):
+                continue
+            dest = d / f"{pkg}{Path(url).suffix.lower()}"
+            if fetch(url, dest):
+                try:
+                    df = pd.read_csv(dest, dtype=str, sep=None, engine="python") if dest.suffix == ".csv" \
+                        else pd.read_excel(dest, engine="calamine", dtype=str)
+                    df["resource_name"] = x.get("name")
+                    profile(df, f"alliances_{pkg}", report)
+                    save_parquet(df, f"alliances_{pkg.replace('-', '_')}")
+                except Exception as exc:  # noqa: BLE001
+                    log(f"  parse failed: {exc}")
+                break
+
+
 EUROPE = {
     "AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR", "HU", "IE", "IT", "LV",
     "LT", "LU", "MT", "NL", "PL", "PT", "RO", "SK", "SI", "ES", "SE", "IS", "LI", "NO", "CH", "GB",
@@ -354,6 +418,8 @@ def main(steps: list[str]) -> None:
         "eter": lambda: eter(report),
         "ror": lambda: ror(report),
         "deqar": lambda: deqar(report),
+        "eche": lambda: eche(report),
+        "alliances": lambda: alliances(report),
     }
     for s in steps or table:
         try:
