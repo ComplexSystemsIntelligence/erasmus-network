@@ -1,0 +1,39 @@
+name: overture-pois
+
+on:
+  workflow_dispatch:
+    inputs:
+      release:
+        description: "Overture release (empty = latest)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+jobs:
+  pois:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install duckdb pandas pyarrow
+      - name: Data branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin data
+          git worktree add databranch -B data origin/data
+      - name: Count places
+        env:
+          ERASMUS_SOURCE_DIR: databranch/source
+        run: python scripts/pois.py ${{ github.event.inputs.release }}
+      - name: Commit
+        working-directory: databranch
+        run: |
+          git add source/pois_overture.parquet source/pois_release.txt
+          git commit -m "Overture POI counts around HEIs" || echo "nothing to commit"
+          git push origin data

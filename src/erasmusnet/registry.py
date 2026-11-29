@@ -172,6 +172,8 @@ def build_register(source: Path) -> tuple[pd.DataFrame, pd.DataFrame]:
     # ROR-only entities (partner-country HEIs and European HEIs without an Erasmus code)
     linked_ror = {rid for x in ent.values() for rid in x["ror_ids"]}
     edu = ror[ror["types"].fillna("").str.contains("education") & ror["status"].eq("active")]
+    has_parent = edu["relationships"].fillna("[]").map(lambda j: any(r.get("type") == "parent" for r in json.loads(j)))
+    edu = edu[~has_parent]
     for rid, rr in edu.iterrows():
         if rid in linked_ror:
             continue

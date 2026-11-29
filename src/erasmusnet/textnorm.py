@@ -22,7 +22,7 @@ LEGAL_FORMS = {
     "GMBH", "GGMBH", "AG", "EV", "E", "V", "SRL", "SPA", "SA", "SL", "SAS", "SARL", "LTD", "LIMITED", "PLC",
     "AB", "AS", "ASA", "OY", "OYJ", "BV", "NV", "VZW", "ASBL", "SP", "ZOO", "KFT", "ZRT", "NONPROFIT",
     "OPS", "ZU", "PO", "ZS", "DOO", "DD", "UG", "KG", "INC", "SCE", "FOUNDATION", "STIFTUNG", "IVZW",
-    "VVI", "SPZOO", "ZSPO", "KHT", "NKFT",
+    "VVI", "SPZOO", "ZSPO", "KHT", "NKFT", "STICHTING", "VERENIGING", "AISBL", "EG", "EGYESULET",
 }
 
 STOP = {
@@ -44,7 +44,7 @@ SYNONYMS = {
     "UNIVERSITETS": "UNIV", "UNIVERSITETAS": "UNIV", "UNIVERSITATI": "UNIV", "SVEUCILISTE": "UNIV",
     "UNIVERZITET": "UNIV", "UNIVERSITETET": "UNIV", "UNIVERSITETE": "UNIV", "UNIV": "UNIV",
     "UNIVERSITESI": "UNIV", "UNIVERSITY'S": "UNIV", "UNIVERSITETSKI": "UNIV", "PANEPISTIMIO": "UNIV",
-    "UNIVERSITAETSKLINIKUM": "UNIVHOSP",
+    "UNIVERSITAETSKLINIKUM": "UNIVHOSP", "UNI": "UNIV", "UNIVERSITE'S": "UNIV",
     # applied sciences / polytechnic
     "HOCHSCHULE": "HS", "FACHHOCHSCHULE": "FH", "HOGESCHOOL": "HS", "HOGSKOLA": "HS", "HOGSKOLE": "HS",
     "HOGSKOLEN": "HS", "HOEGSKOLA": "HS", "AMMATTIKORKEAKOULU": "AMK", "POLITECNICO": "POLYTECH",
@@ -118,13 +118,25 @@ def ascii_upper(s: str) -> str:
     return s.upper()
 
 
+ROMAN = {"I": 1, "II": 2, "III": 3, "IV": 4, "V": 5, "VI": 6, "VII": 7, "VIII": 8, "IX": 9, "X": 10,
+         "XI": 11, "XII": 12, "XIII": 13, "XIV": 14, "XV": 15}
+
+
 @lru_cache(maxsize=None)
 def tokens(name: str) -> tuple[str, ...]:
     s = ascii_upper(name)
     s = re.sub(r"\(.*?\)", " ", s)           # drop parenthesised parts (acronyms handled separately)
     s = re.sub(r"[^A-Z0-9 ]+", " ", s)
+    words = s.split()
     out = []
-    for t in s.split():
+    for k, t in enumerate(words):
+        last = k == len(words) - 1
+        if t.isdigit() and 1 <= int(t) <= 20:
+            out.append(f"N{int(t)}")         # 'Paris 1', 'Lyon 3'
+            continue
+        if t in ROMAN and (t != "I" or last) and t not in ("V", "X") or (t in ("V", "X") and last):
+            out.append(f"N{ROMAN[t]}")       # 'Rennes II', trailing 'I'
+            continue
         if t in LEGAL_FORMS or t in STOP or len(t) == 1:
             continue
         out.append(SYNONYMS.get(t, t))
@@ -232,5 +244,8 @@ def erasmus_code_country(code: str) -> str:
     c = norm_erasmus_code(code)
     if not c:
         return ""
+    for glued in ("IRL", "LUX"):
+        if c.startswith(glued):
+            return ERASMUS_PREFIX[glued]
     pref = c.split(" ")[0]
     return ERASMUS_PREFIX.get(pref, pref if len(pref) == 2 else "")
