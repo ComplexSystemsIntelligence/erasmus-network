@@ -39,11 +39,24 @@ grp = """CASE
   WHEN cat IN ('park','garden','botanical_garden','national_park','nature_reserve','dog_park','forest',
                'state_park','urban_park','playground','beach','lake','hiking_trail') THEN 'Green'
   ELSE NULL END"""
+src = f"read_parquet('s3://overturemaps-us-west-2/release/{rel}/theme=places/type=place/*', hive_partitioning=1)"
+schema = con.execute(f"DESCRIBE SELECT * FROM {src} LIMIT 1").df()
+print(schema[["column_name", "column_type"]].to_string(), flush=True)
+types = dict(zip(schema.column_name, schema.column_type))
+if "categories" in types and "primary" in types["categories"]:
+    catexpr = "categories['primary']"
+elif "taxonomy" in types:
+    catexpr = "taxonomy['primary']"
+elif "basic_category" in types:
+    catexpr = "basic_category"
+else:
+    raise SystemExit("no category column")
+print("category expression:", catexpr, flush=True)
 con.execute(f"""
 CREATE TABLE p AS
 SELECT cat, lat, lon FROM (
-  SELECT categories.primary AS cat, (bbox.ymin+bbox.ymax)/2 AS lat, (bbox.xmin+bbox.xmax)/2 AS lon
-  FROM read_parquet('s3://overturemaps-us-west-2/release/{rel}/theme=places/type=place/*', hive_partitioning=1)
+  SELECT {catexpr} AS cat, (bbox.ymin+bbox.ymax)/2 AS lat, (bbox.xmin+bbox.xmax)/2 AS lon
+  FROM {src}
   WHERE bbox.xmin BETWEEN -32 AND 50 AND bbox.ymin BETWEEN 26 AND 72
 ) WHERE ({grp.replace('cat', 'cat')}) IS NOT NULL
 """)
