@@ -66,7 +66,7 @@ def fetch(url: str, dest: Path, retries: int = 3, timeout: int = 600) -> bool:
     for attempt in range(retries):
         try:
             with requests.get(url, headers=UA, stream=True, timeout=timeout) as r:
-                if r.status_code != 200:
+                if not (200 <= r.status_code < 300):
                     log(f"  HTTP {r.status_code} {url}")
                     return False
                 ctype = r.headers.get("content-type", "")
@@ -144,7 +144,9 @@ def erasmus_plus(report: dict) -> None:
     log("== Erasmus+ KA1 mobility raw data")
     d = RAW / "erasmus_plus"
     d.mkdir(exist_ok=True)
-    fetch(f"{EAC}/mobility/data-dictionary-mobility-periods.xlsx", d / "data-dictionary-mobility-periods.xlsx")
+    if fetch(f"{EAC}/mobility/data-dictionary-mobility-periods.xlsx", d / "data-dictionary-mobility-periods.xlsx"):
+        import shutil
+        shutil.copy(d / "data-dictionary-mobility-periods.xlsx", SRC / "data-dictionary-mobility-periods.xlsx")
     for y in YEARS:
         got: list[Path] = []
         cands = [f"{EAC}/mobility/Erasmus-KA1-Mobility-Data-{y}.xlsx"]
@@ -196,6 +198,9 @@ def annual_report_annexes() -> None:
                   f"{EAC}/ar{y}/erasmus-annual-report-{y}-statistical-annex.xlsx",
                   f"{EAC}/ar{y}/annual-report-statistical-annex-{y}.xlsx"):
             if fetch(u, d / u.rsplit("/", 1)[-1]):
+                import shutil
+                (SRC / "annual_reports").mkdir(exist_ok=True)
+                shutil.copy(d / u.rsplit("/", 1)[-1], SRC / "annual_reports" / u.rsplit("/", 1)[-1])
                 break
 
 
