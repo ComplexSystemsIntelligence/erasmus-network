@@ -316,7 +316,7 @@ def ror(report: dict) -> None:
             "website": next((l.get("value") for l in (o.get("links") or []) if l.get("type") == "website"), None),
         })
     df = pd.DataFrame(rows)
-    df = df[df["country"].isin(EUROPE) | df["country"].isna()]
+    df = df[df["country"].isin(EUROPE) | df["country"].isna() | df["types"].str.contains("education", na=False)]
     profile(df, "ror", report)
     save_parquet(df, f"ror_{name.split('-')[0] if name else 'latest'}")
     (SRC / "ror_release.txt").write_text(name + "\n")
