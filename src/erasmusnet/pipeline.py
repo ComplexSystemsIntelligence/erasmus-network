@@ -108,6 +108,29 @@ def structural_pass(d, link, reg, min_mass=10, verify=True):
     return link
 
 
+def propagate_names(link: pd.DataFrame) -> pd.DataFrame:
+    """An organisation string resolved with confidence (tiers A, B, S) in one city spelling of a country
+    resolves the same string in other spellings ('Varsovie', 'Warschau') when the mapping is unique."""
+    from .textnorm import norm_acronym
+    key = lambda org: (norm_name(org) or "") + "#" + norm_acronym(org)
+    ok = link[link.tier.isin(["A", "B", "S"]) & link.org.str.len().gt(0)]
+    mp = ok.assign(k=ok.org.map(key)).groupby(["country", "k"]).hei_key.agg(lambda s: set(s))
+    mp = {i: next(iter(v)) for i, v in mp.items() if len(v) == 1}
+    un = link.hei_key.isna() & link.org.str.len().gt(0)
+    ks = [(c, key(o)) for c, o in zip(link.loc[un, "country"], link.loc[un, "org"])]
+    hit = [mp.get(k) for k in ks]
+    idx = link.index[un]
+    n = 0
+    for i, h in zip(idx, hit):
+        if h:
+            link.at[i, "hei_key"] = h
+            link.at[i, "tier"] = "C"
+            link.at[i, "rule"] = "name-propagation"
+            n += 1
+    log(f"  name propagation: {n:,} further strings resolved")
+    return link
+
+
 def run(source: Path, work: Path) -> dict:
     work.mkdir(parents=True, exist_ok=True)
     log("harmonising mobility records")
@@ -130,6 +153,7 @@ def run(source: Path, work: Path) -> dict:
     link["sid"] = [string_id(a, b, c) if c else None for a, b, c in zip(link.country, link.city, link.org)]
     log("structural disambiguation")
     link = structural_pass(d, link, reg)
+    link = propagate_names(link)
     del L
     parts = []
     for y, g in d.groupby(d["calendar_year"].fillna(0), observed=True):

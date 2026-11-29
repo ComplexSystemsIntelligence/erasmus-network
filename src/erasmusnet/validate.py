@@ -58,14 +58,17 @@ def compare(ours: pd.DataFrame, eter: pd.DataFrame, our_col: str, eter_col: str,
     m = m[(m["eter_v"] > 0) | (m["ours"] > 0)]
     if len(m) < 20:
         return {"n": len(m)}
+    m = m.astype({"eter_v": float, "ours": float})
     x, y = np.log1p(m["eter_v"]), np.log1p(m["ours"])
     pos = m[(m["eter_v"] >= 10)]
-    ratio = (pos["ours"] / pos["eter_v"]).replace([np.inf], np.nan).dropna()
+    ratio = (pos["ours"].astype(float) / pos["eter_v"].astype(float)).replace([np.inf], np.nan).dropna()
+    if len(ratio) == 0:
+        ratio = pd.Series([np.nan])
     return {
         "n": int(len(m)), "pearson_log": round(float(np.corrcoef(x, y)[0, 1]), 3),
         "spearman": round(float(m["eter_v"].rank().corr(m["ours"].rank())), 3),
         "sum_ratio": round(float(m["ours"].sum() / m["eter_v"].sum()), 3),
-        "median_ratio_ge10": round(float(ratio.median()), 3),
-        "share_within_20pct_ge10": round(float(((ratio > 0.8) & (ratio < 1.25)).mean()), 3),
+        "median_ratio_ge10": round(float(ratio.median()), 3) if ratio.notna().any() else None,
+        "share_within_20pct_ge10": round(float(((ratio > 0.8) & (ratio < 1.25)).mean()), 3) if ratio.notna().any() else None,
         "m": m,
     }

@@ -1,0 +1,34 @@
+cff-version: 1.2.0
+message: "If you use these data, please cite them as below."
+title: "The Erasmus mobility network of European higher education institutions, 2008-2024"
+version: 4.0.0
+date-released: 2026-11-30
+license: CC-BY-4.0
+repository-code: "https://github.com/ComplexSystemsIntelligence/erasmus-network"
+authors:
+  - family-names: Gadár
+    given-names: László
+  - family-names: Kosztyán
+    given-names: Zsolt T.
+  - family-names: Telcs
+    given-names: András
+  - family-names: Abonyi
+    given-names: János
+    email: janos@abonyilab.com
+references:
+  - type: article
+    title: "A multilayer and spatial description of the Erasmus mobility network"
+    authors:
+      - family-names: Gadár
+        given-names: László
+      - family-names: Kosztyán
+        given-names: Zsolt T.
+      - family-names: Telcs
+        given-names: András
+      - family-names: Abonyi
+        given-names: János
+    journal: "Scientific Data"
+    volume: 7
+    start: 41
+    year: 2020
+    doi: 10.1038/s41597-020-0382-1

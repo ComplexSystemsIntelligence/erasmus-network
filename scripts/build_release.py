@@ -63,7 +63,11 @@ def main(source: Path, work: Path, rel: Path, skip_pipeline: bool = False):
             "fewer_opp", "sending_country", "sending_city", "sending_org", "sending_code", "s_node",
             "receiving_country", "receiving_city", "receiving_org", "receiving_code", "r_node", "participants"]
     for ay, g in d[keep].groupby("academic_year"):
-        g.to_parquet(rec_dir / f"mobility_{ay.replace('/', '-')}.parquet", index=False)
+        g = g.copy()
+        for c in g.columns:
+            if isinstance(g[c].dtype, pd.CategoricalDtype):
+                g[c] = g[c].astype(str).replace({"nan": None})
+        g.to_parquet(rec_dir / f"mobility_{ay.replace('/', '-')}.parquet", index=False, compression="zstd")
     la = link.rename(columns={"hei_key": "node_id", "sid": "string_id"})
     la = la[["country", "city", "org", "n", "sides", "node_id", "tier", "rule", "name_score", "s_cos", "string_id"]]
     la.to_parquet(rel / "linkage_audit.parquet", index=False)
@@ -91,12 +95,19 @@ def main(source: Path, work: Path, rel: Path, skip_pipeline: bool = False):
         cov.append(row)
     pd.DataFrame(cov).to_csv(rel / "validation_coverage.csv", index=False)
     tiers_by_year = []
-    dd = d[d.source == "Erasmus+"][["academic_year", "sending_country", "sending_city", "sending_org", "participants"]]
-    lk = link.set_index(["country", "city", "org"])[["tier"]]
-    dd = dd.merge(lk, left_on=["sending_country", "sending_city", "sending_org"], right_index=True, how="left")
+    dd = d[d.source == "Erasmus+"].groupby(["academic_year", "sending_country", "sending_city", "sending_org"],
+                                          observed=True)["participants"].sum().reset_index()
+    for c in ("sending_country", "sending_city", "sending_org"):
+        dd[c] = dd[c].astype(str)
+    lk = link[["country", "city", "org", "tier"]].astype({"country": str, "city": str, "org": str})
+    dd = dd.merge(lk, left_on=["sending_country", "sending_city", "sending_org"], right_on=["country", "city", "org"],
+                  how="left")
     tb = dd.groupby(["academic_year", dd.tier.fillna("none")]).participants.sum().unstack(fill_value=0)
     (tb.div(tb.sum(axis=1), axis=0).round(4)).to_csv(rel / "validation_linkage_tiers_sending.csv")
     n2e = node_to_eter(reg)
+    d = d[["source", "academic_year", "layer", "dimension", "s_node", "r_node", "participants"]]
+    import gc
+    gc.collect()
     ours = hei_year_counts(d, n2e)
     ec = eter_counts(e)
     vals = []
@@ -113,9 +124,12 @@ def main(source: Path, work: Path, rel: Path, skip_pipeline: bool = False):
 
     # ------------------------------------------------------------------ network metrics
     log("network metrics")
+    years = sorted(d.academic_year.unique())
+    n_rec, n_part = int(len(d)), int(d.participants.sum())
+    del d, ours, e
+    gc.collect()
     coords = nodes.set_index("node_id")[["lat", "lon"]]
     rows = []
-    years = sorted(d.academic_year.unique())
     for layer in ("SMS", "SMT", "STA", "STT"):
         el = hei_edges(edges, layer)
         for y in years:
@@ -127,8 +141,8 @@ def main(source: Path, work: Path, rel: Path, skip_pipeline: bool = False):
     P = [persistence(el, a, b) for a, b in zip(years[:-1], years[1:])]
     P += [persistence(el, "2018/19", "2022/23"), persistence(el, "2008/09", "2023/24")]
     pd.DataFrame(P).to_csv(rel / "network_persistence_sms.csv", index=False)
-    meta = {"version": VERSION, "academic_years": years, "records": int(len(d)),
-            "participants": int(d.participants.sum()), "nodes": int(len(nodes)),
+    meta = {"version": VERSION, "academic_years": years, "records": n_rec,
+            "participants": n_part, "nodes": int(len(nodes)),
             "hei_nodes": int(nodes.node_type.str.startswith("HEI").sum()), "edges": int(len(edges))}
     (rel / "release_summary.json").write_text(json.dumps(meta, indent=1))
     log(f"done: {meta}")

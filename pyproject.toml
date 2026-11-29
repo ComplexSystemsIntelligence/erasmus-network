@@ -1,0 +1,14 @@
+[project]
+name = "erasmusnet"
+version = "4.0.0"
+description = "Harmonisation, linkage and network assembly of Erasmus and Erasmus+ mobility data"
+requires-python = ">=3.11"
+dependencies = ["pandas>=2.2", "pyarrow", "rapidfuzz>=3", "python-igraph", "python-calamine", "requests", "pyfixest", "matplotlib", "duckdb"]
+license = {text = "MIT"}
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
