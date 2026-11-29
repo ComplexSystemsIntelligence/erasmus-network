@@ -349,8 +349,11 @@ def eche(report: dict) -> None:
     page = "https://erasmus-plus.ec.europa.eu/resources-and-tools/documents-and-guidelines/higher-education-institutions-holding-an-eche-2021-2027"
     urls = links_on_page(page, r"\.xlsx")
     urls = [u for u in urls if "Accredited" in u or "ECHE" in u.upper()] or urls
+    # direct link (checked 29 Nov 2026; list updated 24 Sep 2026)
+    urls.append("https://erasmus-plus.ec.europa.eu/sites/default/files/2026-09/"
+                "List%20of%20Accredited%20HEIs%20within%20the%20Erasmus%2B%20Programme%202021-2027%20-24092026_0.xlsx")
     log(f"  candidates: {urls}")
-    for u in urls[:1]:
+    for u in urls:
         dest = d / "eche_2021_2027.xlsx"
         if fetch(u, dest):
             xls = pd.ExcelFile(dest, engine="calamine")
@@ -370,6 +373,7 @@ def eche(report: dict) -> None:
             df = pd.concat(frames, ignore_index=True)
             profile(df, "eche_2021_2027", report)
             save_parquet(df, "eche_2021_2027")
+            break
 
 
 def alliances(report: dict) -> None:
@@ -392,8 +396,16 @@ def alliances(report: dict) -> None:
             dest = d / f"{pkg}{Path(url).suffix.lower()}"
             if fetch(url, dest):
                 try:
-                    df = pd.read_csv(dest, dtype=str, sep=None, engine="python") if dest.suffix == ".csv" \
-                        else pd.read_excel(dest, engine="calamine", dtype=str)
+                    if dest.suffix == ".csv":
+                        df = None
+                        for enc in ("utf-8", "cp1252", "latin-1"):
+                            try:
+                                df = pd.read_csv(dest, dtype=str, sep=None, engine="python", encoding=enc)
+                                break
+                            except UnicodeDecodeError:
+                                continue
+                    else:
+                        df = pd.read_excel(dest, engine="calamine", dtype=str)
                     df["resource_name"] = x.get("name")
                     profile(df, f"alliances_{pkg}", report)
                     save_parquet(df, f"alliances_{pkg.replace('-', '_')}")
