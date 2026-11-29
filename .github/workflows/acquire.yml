@@ -1,0 +1,52 @@
+name: acquire-source-data
+
+on:
+  workflow_dispatch:
+    inputs:
+      steps:
+        description: "Space separated steps (erasmus_plus annual llp eter ror deqar); empty = all"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+jobs:
+  acquire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: pip install pandas requests pyarrow python-calamine
+      - name: Prepare data branch worktree
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git ls-remote --exit-code --heads origin data; then
+            git fetch origin data
+            git worktree add databranch -B data origin/data
+          else
+            git worktree add --orphan -b data databranch
+          fi
+          mkdir -p databranch/source
+      - name: Download and convert
+        env:
+          ERASMUS_SOURCE_DIR: ${{ github.workspace }}/databranch/source
+        run: python scripts/acquire.py ${{ github.event.inputs.steps }}
+      - name: Commit converted sources to the data branch
+        working-directory: databranch
+        run: |
+          find source -size +95M -print -delete
+          git add source
+          git commit -m "Source data refresh ($(date -u +%Y-%m-%d)) steps: ${{ github.event.inputs.steps }}" || echo "nothing to commit"
+          git push origin data
+      - name: Keep the original downloads as a workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: raw-downloads
+          path: data/raw
+          retention-days: 90
