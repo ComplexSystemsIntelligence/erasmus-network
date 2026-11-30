@@ -1,0 +1,21 @@
+ours,eter,years,n,pearson_log,spearman,sum_ratio,median_ratio_ge10,share_within_20pct_ge10
+out_SMS,out_students,all,24929,0.874,0.91,0.921,0.957,0.754
+out_SMS,out_students,2011-2013 (LLP),6172,0.847,0.9,0.834,0.824,0.541
+out_SMS,out_students,2014-2020,13276,0.958,0.973,0.979,0.99,0.893
+out_SMS,out_students,2021-2023,5481,0.742,0.801,0.898,0.962,0.67
+in_SMS,in_students,all,24318,0.916,0.935,0.98,1.0,0.808
+in_SMS,in_students,2011-2013 (LLP),5871,0.909,0.934,1.011,1.0,0.984
+in_SMS,in_students,2014-2020,13028,0.958,0.967,1.004,1.0,0.781
+in_SMS,in_students,2021-2023,5419,0.846,0.871,0.909,0.993,0.684
+out_staff,out_staff,all,16776,0.781,0.812,0.997,0.917,0.561
+out_staff,out_staff,2011-2013 (LLP),240,,,inf,,
+out_staff,out_staff,2014-2020,12997,0.868,0.894,0.88,0.9,0.602
+out_staff,out_staff,2021-2023,3539,0.659,0.667,1.56,1.154,0.355
+in_staff,in_staff,all,16449,0.834,0.846,0.995,0.933,0.502
+in_staff,in_staff,2011-2013 (LLP),227,,,inf,,
+in_staff,in_staff,2014-2020,12658,0.878,0.891,0.866,0.9,0.572
+in_staff,in_staff,2021-2023,3564,0.831,0.826,1.668,1.5,0.175
+out_SMT,out_trainees,all,17660,0.818,0.851,1.031,1.0,0.601
+out_SMT,out_trainees,2011-2013 (LLP),0,,,,,
+out_SMT,out_trainees,2014-2020,12427,0.87,0.895,1.03,1.0,0.637
+out_SMT,out_trainees,2021-2023,5233,0.707,0.75,1.035,1.0,0.513

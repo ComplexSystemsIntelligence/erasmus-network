@@ -1,0 +1,191 @@
+[
+ {
+  "file": "mendeley_v3/1-abstract.pdf",
+  "url": "https://data.mendeley.com/public-files/datasets/vnxdvh6998/files/91f08ccd-5fa3-45f5-bc4e-d01089f4f53b/file_downloaded",
+  "bytes": 168522,
+  "sha256": "c2319f11b2a8fca6543ea2013a82284bffad96bd5c26f43be19de8e3876c7d34",
+  "retrieved": "2026-11-29T20:12:42+00:00"
+ },
+ {
+  "file": "mendeley_v3/2-DB_logical_structure.pdf",
+  "url": "https://data.mendeley.com/public-files/datasets/vnxdvh6998/files/cce0f9a3-f72c-4e4e-9a31-bd8834c2acc7/file_downloaded",
+  "bytes": 217164,
+  "sha256": "9064e892874ddf592863cdee6582d1962a2ab390a7eb65351115f5db35dfc3cd",
+  "retrieved": "2026-11-29T20:12:43+00:00"
+ },
+ {
+  "file": "mendeley_v3/3-erasmsus_HEIs.xlsx",
+  "url": "https://data.mendeley.com/public-files/datasets/vnxdvh6998/files/059b696b-3cc0-4f6f-b510-414033bf616d/file_downloaded",
+  "bytes": 1062180,
+  "sha256": "b07b3220b239a84909bae18e812704d4fdbfa1a4b4f60de6e78c2f263958bdb4",
+  "retrieved": "2026-11-29T20:12:44+00:00"
+ },
+ {
+  "file": "mendeley_v3/4-uni_pois.xlsx",
+  "url": "https://data.mendeley.com/public-files/datasets/vnxdvh6998/files/de7a82d2-00fa-48e4-aa38-3c38e7a20564/file_downloaded",
+  "bytes": 12695067,
+  "sha256": "c57f89f09f4ab6de71ca9cad0b3c91c2d2095db42594f8e65f3e23f88c3e4a0c",
+  "retrieved": "2026-11-29T20:12:46+00:00"
+ },
+ {
+  "file": "mendeley_v3/5-eter_geocoded.xlsx",
+  "url": "https://data.mendeley.com/public-files/datasets/vnxdvh6998/files/2fd5d943-5bbc-41c4-bb41-ec18b84fc69e/file_downloaded",
+  "bytes": 599487,
+  "sha256": "bf61402f05dcc5c5bd9711691d95fe3833156d7fb008493f8b2280959fc4b0a5",
+  "retrieved": "2026-11-29T20:12:48+00:00"
+ },
+ {
+  "file": "mendeley_v3/6-student_merged.csv",
+  "url": "https://data.mendeley.com/public-files/datasets/vnxdvh6998/files/bd5aa8db-d7eb-4fe5-b3ba-5e19b8dbdef2/file_downloaded",
+  "bytes": 131582780,
+  "sha256": "dfd831126f6b30da4c59fa5bad82bff6c7b9b288fd43b23ef14212692a2824cf",
+  "retrieved": "2026-11-29T20:12:54+00:00"
+ },
+ {
+  "file": "mendeley_v3/7-teacher_merged.csv",
+  "url": "https://data.mendeley.com/public-files/datasets/vnxdvh6998/files/1969c49c-46ac-49a6-8ce3-0ab4292a9f60/file_downloaded",
+  "bytes": 22897503,
+  "sha256": "057a7349e0222e10068fff18e47921c9f3005ab0e145be410e24e2df5c4c6e6d",
+  "retrieved": "2026-11-29T20:12:57+00:00"
+ },
+ {
+  "file": "mendeley_v3/8-staff_merged.csv",
+  "url": "https://data.mendeley.com/public-files/datasets/vnxdvh6998/files/0f3bb2ee-0055-4890-a0dc-d434c4f41c56/file_downloaded",
+  "bytes": 7098226,
+  "sha256": "0ff563a325912a9cda0666f2f1f29a975cb4df73203171f5dc782ec034c98ce7",
+  "retrieved": "2026-11-29T20:12:58+00:00"
+ },
+ {
+  "file": "mendeley_v3/9-dictionary.xlsx",
+  "url": "https://data.mendeley.com/public-files/datasets/vnxdvh6998/files/60380d12-c896-4547-8076-dfdcfc7a3821/file_downloaded",
+  "bytes": 36146,
+  "sha256": "014b29b3f62ef977b3c179862fb697e8152c3884ac4cb15b7007221b748157b0",
+  "retrieved": "2026-11-29T20:12:59+00:00"
+ },
+ {
+  "file": "ror/v2.16-2026-11-19-ror-data.zip",
+  "url": "https://zenodo.org/api/records/24378467/files/v2.16-2026-11-19-ror-data.zip/content",
+  "bytes": 40861154,
+  "sha256": "40bdfe53bcf8c5216ce9f1af35ab07b4851aa6083738654ac6c570834f98136b",
+  "retrieved": "2026-11-29T20:53:02+00:00"
+ },
+ {
+  "file": "annual_reports/annual-report-2023-statistical-annex.xlsx",
+  "url": "https://ec.europa.eu/assets/eac/erasmus-plus/statistics/ar2023/annual-report-2023-statistical-annex.xlsx",
+  "bytes": 20761629,
+  "sha256": "1ae4f0f0f0cc55f348d9b5ecd018bb4bcccf1693397dabfdfeb6dce2d7a69fb5",
+  "retrieved": "2026-11-29T20:41:35+00:00"
+ },
+ {
+  "file": "annual_reports/annual-report-2024-statistical-annex.xlsx",
+  "url": "https://ec.europa.eu/assets/eac/erasmus-plus/statistics/ar2024/annual-report-2024-statistical-annex.xlsx",
+  "bytes": 20761627,
+  "sha256": "d0f4b5ff1f5f4638bb2b584ff0bb267ca1ea168d4df1f01eb7a288ade265e580",
+  "retrieved": "2026-11-29T20:41:44+00:00"
+ },
+ {
+  "file": "erasmus_plus/data-dictionary-mobility-periods.xlsx",
+  "url": "https://ec.europa.eu/assets/eac/erasmus-plus/statistics/mobility/data-dictionary-mobility-periods.xlsx",
+  "bytes": 26296,
+  "sha256": "5c716e71d55c2594e990efc607da0685d5cb061c14b480ea8ac9b68b585ccd71",
+  "retrieved": "2026-11-29T20:15:49+00:00"
+ },
+ {
+  "file": "erasmus_plus/Erasmus-KA1-Mobility-Data-2014.xlsx",
+  "url": "https://ec.europa.eu/assets/eac/erasmus-plus/statistics/mobility/Erasmus-KA1-Mobility-Data-2014.xlsx",
+  "bytes": 21361074,
+  "sha256": "309a84d3172d65b9aa972465759d7388eb22e94528c7337260c2d59708375282",
+  "retrieved": "2026-11-29T20:16:07+00:00"
+ },
+ {
+  "file": "erasmus_plus/Erasmus-KA1-Mobility-Data-2015.xlsx",
+  "url": "https://ec.europa.eu/assets/eac/erasmus-plus/statistics/mobility/Erasmus-KA1-Mobility-Data-2015.xlsx",
+  "bytes": 49951313,
+  "sha256": "3175cc1cb5b0c6204696a83dea6821bee9380c6b2816484d7a8e525fd1f90816",
+  "retrieved": "2026-11-29T20:16:55+00:00"
+ },
+ {
+  "file": "erasmus_plus/Erasmus-KA1-Mobility-Data-2016.xlsx",
+  "url": "https://ec.europa.eu/assets/eac/erasmus-plus/statistics/mobility/Erasmus-KA1-Mobility-Data-2016.xlsx",
+  "bytes": 54670257,
+  "sha256": "18276946470c3c7c3cace3d34ce19edf1c326cea93ded90c9e77c1d431bccada",
+  "retrieved": "2026-11-29T20:17:50+00:00"
+ },
+ {
+  "file": "erasmus_plus/Erasmus-KA1-Mobility-Data-2017.xlsx",
+  "url": "https://ec.europa.eu/assets/eac/erasmus-plus/statistics/mobility/Erasmus-KA1-Mobility-Data-2017.xlsx",
+  "bytes": 58430425,
+  "sha256": "c2dfbe1354934e97f2f2391afaca5ebbd32fa1e42abfe7f76d32b77c59fb8386",
+  "retrieved": "2026-11-29T20:18:52+00:00"
+ },
+ {
+  "file": "erasmus_plus/Erasmus-KA1-Mobility-Data-2018.xlsx",
+  "url": "https://ec.europa.eu/assets/eac/erasmus-plus/statistics/mobility/Erasmus-KA1-Mobility-Data-2018.xlsx",
+  "bytes": 62758875,
+  "sha256": "84d85f3fa9d698006bae214d6eb46a79b5b95f26490c17f65366f3b618f18205",
+  "retrieved": "2026-11-29T20:19:58+00:00"
+ },
+ {
+  "file": "erasmus_plus/Erasmus-KA1-Mobility-Data-2019.xlsx",
+  "url": "https://ec.europa.eu/assets/eac/erasmus-plus/statistics/mobility/Erasmus-KA1-Mobility-Data-2019.xlsx",
+  "bytes": 67137057,
+  "sha256": "6737946468525ef82216a021bdc25009573f7bbba41d947ae238405aa8a4583c",
+  "retrieved": "2026-11-29T20:21:05+00:00"
+ },
+ {
+  "file": "erasmus_plus/Erasmus-KA1-Mobility-Data-2020.xlsx",
+  "url": "https://ec.europa.eu/assets/eac/erasmus-plus/statistics/mobility/Erasmus-KA1-Mobility-Data-2020.xlsx",
+  "bytes": 24186531,
+  "sha256": "7075715b41bb590f2a8756899af0338965bb8937ba3247dff41e36c016dee4dc",
+  "retrieved": "2026-11-29T20:21:46+00:00"
+ },
+ {
+  "file": "erasmus_plus/Erasmus-KA1-Mobility-Data-2021.xlsx",
+  "url": "https://ec.europa.eu/assets/eac/erasmus-plus/statistics/mobility/Erasmus-KA1-Mobility-Data-2021.xlsx",
+  "bytes": 39703270,
+  "sha256": "135842d74bc9347fa97c769d4e5e486cfb2a19986de48762d39c359ad3cff2a8",
+  "retrieved": "2026-11-29T20:22:25+00:00"
+ },
+ {
+  "file": "erasmus_plus/Erasmus-KA1-Mobility-Data-2022.xlsx",
+  "url": "https://ec.europa.eu/assets/eac/erasmus-plus/statistics/mobility/Erasmus-KA1-Mobility-Data-2022.xlsx",
+  "bytes": 72187057,
+  "sha256": "c3e86f213c533d59a4d283847242f9bf8d4dbeb83301d84c81126ccd1bdd2c4b",
+  "retrieved": "2026-11-29T20:23:30+00:00"
+ },
+ {
+  "file": "erasmus_plus/Erasmus-KA1-Mobility-Data-2023.xlsx",
+  "url": "https://ec.europa.eu/assets/eac/erasmus-plus/statistics/mobility/Erasmus-KA1-Mobility-Data-2023.xlsx",
+  "bytes": 75165079,
+  "sha256": "a3ff8b7053e4bcb9d100c0195688b9de1065068fa64709148c36d679f2a2012a",
+  "retrieved": "2026-11-29T20:24:48+00:00"
+ },
+ {
+  "file": "erasmus_plus/Erasmus-KA1-Mobility-Data-2024.xlsx",
+  "url": "https://ec.europa.eu/assets/eac/erasmus-plus/statistics/mobility/Erasmus-KA1-Mobility-Data-2024.xlsx",
+  "bytes": 77256789,
+  "sha256": "661bb33edb59ec655954b6eb6037aa7ae5d0213f9ca18873e5fa6d0621147fc4",
+  "retrieved": "2026-11-29T20:26:09+00:00"
+ },
+ {
+  "file": "eter/eter_full_flattened.json",
+  "url": "https://eter-project.com/api/4.0/HEIs/full/flattened",
+  "bytes": 812311415,
+  "sha256": "2290a4803f9885f84c8038e3807fe9670f24448b93bdbf81dbaf38f86eb95072",
+  "retrieved": "2026-11-29T20:40:45+00:00"
+ },
+ {
+  "file": "alliances/universities-of-european-alliances.csv",
+  "url": "https://data.neolaiacampus.eu/dataset/dba32420-84e2-4a47-a9a2-6bd9412deb7f/resource/6851b63c-cd76-4362-9a13-e7778752df85/download/universities-of-european-alliances-v-3.0.csv",
+  "bytes": 166756,
+  "sha256": "cce911a83dc495631180266f1f0a0feaa6a614a69116df048900ab350e2a86bc",
+  "retrieved": "2026-11-29T20:44:31+00:00"
+ },
+ {
+  "file": "eche/eche_2021_2027.xlsx",
+  "url": "https://erasmus-plus.ec.europa.eu/sites/default/files/2026-09/List%20of%20Accredited%20HEIs%20within%20the%20Erasmus%2B%20Programme%202021-2027%20-24092026_0.xlsx",
+  "bytes": 1009660,
+  "sha256": "1bd7e655dad0790b49c45517a27a034291d776e77c319ce514871a0c209ea23b",
+  "retrieved": "2026-11-29T20:44:28+00:00"
+ }
+]

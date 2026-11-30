@@ -1,0 +1,244 @@
+
+### run 2026-11-29T20:14:57+00:00 steps=['llp', 'eter', 'ror', 'deqar', 'annual']
+== Mendeley vnxdvh6998 v3
+  API status 200
+  OK 1-abstract.pdf (0.2 MB)
+  OK 2-DB_logical_structure.pdf (0.2 MB)
+  OK 3-erasmsus_HEIs.xlsx (1.1 MB)
+  OK 4-uni_pois.xlsx (12.7 MB)
+  OK 5-eter_geocoded.xlsx (0.6 MB)
+  OK 6-student_merged.csv (131.6 MB)
+  OK 7-teacher_merged.csv (22.9 MB)
+  OK 8-staff_merged.csv (7.1 MB)
+  OK 9-dictionary.xlsx (0.0 MB)
+  -> llp_3_erasmsus_heis_erasmus_heis.parquet: 5,157 rows, 0.4 MB
+  -> llp_3_erasmsus_heis_connections.parquet: 5,126 rows, 0.1 MB
+  -> llp_4_uni_pois_poi_250.parquet: 203,363 rows, 3.6 MB
+  -> llp_4_uni_pois_museum.parquet: 79,615 rows, 0.7 MB
+  -> llp_5_eter_geocoded_eter_identity_geocoded.parquet: 3,043 rows, 0.4 MB
+  -> llp_6_student_merged.parquet: 1,162,429 rows, 15.6 MB
+  -> llp_7_teacher_merged.parquet: 194,349 rows, 3.6 MB
+  -> llp_8_staff_merged.parquet: 58,953 rows, 1.2 MB
+  -> llp_9_dictionary_student_edgelist.parquet: 39 rows, 0.0 MB
+  -> llp_9_dictionary_teacher_edgelist.parquet: 35 rows, 0.0 MB
+  -> llp_9_dictionary_staff_edgelist.parquet: 36 rows, 0.0 MB
+  -> llp_9_dictionary_nationality.parquet: 252 rows, 0.0 MB
+  -> llp_9_dictionary_subject.parquet: 143 rows, 0.0 MB
+  -> llp_9_dictionary_subject1.parquet: 10 rows, 0.0 MB
+  -> llp_9_dictionary_language.parquet: 183 rows, 0.0 MB
+== ETER public API
+  HTTP 201 https://eter-project.com/api/4.0/HEIs/full/flattened
+  HTML instead of data: https://eter-project.com/api/3.0/HEIs/full/flattened
+== ROR data dump (Zenodo)
+  latest ROR release: v2.16-2026-11-19-ror-data.zip (record 24378467)
+  OK v2.16-2026-11-19-ror-data.zip (40.9 MB)
+  -> ror_v2.16.parquet: 51,945 rows, 5.3 MB
+== DEQAR institutions
+  HTTP 404 https://backend.deqar.eu/connectapi/v1/csv/institutions
+  HTTP 403 https://www.eqar.eu/qa-results/download/institutions.csv
+== Erasmus+ annual report statistical annexes
+  HTTP 404 https://ec.europa.eu/assets/eac/erasmus-plus/statistics/ar2014/annual-report-2014-statistical-annex.xlsx
+  HTTP 404 https://ec.europa.eu/assets/eac/erasmus-plus/statistics/ar2014/erasmus-annual-report-2014-statistical-annex.xlsx
+  HTTP 404 https://ec.europa.eu/assets/eac/erasmus-plus/statistics/ar2014/annual-report-statistical-annex-2014.xlsx
+  HTTP 404 https://ec.europa.eu/assets/eac/erasmus-plus/statistics/ar2015/annual-report-2015-statistical-annex.xlsx
+  HTTP 404 https://ec.europa.eu/assets/eac/erasmus-plus/statistics/ar2015/erasmus-annual-report-2015-statistical-annex.xlsx
+  HTTP 404 https://ec.europa.eu/assets/eac/erasmus-plus/statistics/ar2015/annual-report-statistical-annex-2015.xlsx
+  HTTP 404 https://ec.europa.eu/assets/eac/erasmus-plus/statistics/ar2016/annual-report-2016-statistical-annex.xlsx
+  HTTP 404 https://ec.europa.eu/assets/eac/erasmus-plus/statistics/ar2016/erasmus-annual-report-2016-statistical-annex.xlsx
+  HTTP 404 https://ec.europa.eu/assets/eac/erasmus-plus/statistics/ar2016/annual-report-statistical-annex-2016.xlsx
+  HTTP 404 https://ec.europa.eu/assets/eac/erasmus-plus/statistics/ar2017/annual-report-2017-statistical-annex.xlsx
+  HTTP 404 https://ec.europa.eu/assets/eac/erasmus-plus/statistics/ar2017/erasmus-annual-report-2017-statistical-annex.xlsx
+  HTTP 404 https://ec.europa.eu/assets/eac/erasmus-plus/statistics/ar2017/annual-report-statistical-annex-2017.xlsx
+  HTTP 404 https://ec.europa.eu/assets/eac/erasmus-plus/statistics/ar2018/annual-report-2018-statistical-annex.xlsx
+  HTTP 404 https://ec.europa.eu/assets/eac/erasmus-plus/statistics/ar2018/erasmus-annual-report-2018-statistical-annex.xlsx
+  HTTP 404 https://ec.europa.eu/assets/eac/erasmus-plus/statistics/ar2018/annual-report-statistical-annex-2018.xlsx
+  HTTP 404 https://ec.europa.eu/assets/eac/erasmus-plus/statistics/ar2019/annual-report-2019-statistical-annex.xlsx
+  HTTP 404 https://ec.europa.eu/assets/eac/erasmus-plus/statistics/ar2019/erasmus-annual-report-2019-statistical-annex.xlsx
+  HTTP 404 https://ec.europa.eu/assets/eac/erasmus-plus/statistics/ar2019/annual-report-statistical-annex-2019.xlsx
+  HTTP 404 https://ec.europa.eu/assets/eac/erasmus-plus/statistics/ar2020/annual-report-2020-statistical-annex.xlsx
+  HTTP 404 https://ec.europa.eu/assets/eac/erasmus-plus/statistics/ar2020/erasmus-annual-report-2020-statistical-annex.xlsx
+  HTTP 404 https://ec.europa.eu/assets/eac/erasmus-plus/statistics/ar2020/annual-report-statistical-annex-2020.xlsx
+  HTTP 404 https://ec.europa.eu/assets/eac/erasmus-plus/statistics/ar2021/annual-report-2021-statistical-annex.xlsx
+  HTTP 404 https://ec.europa.eu/assets/eac/erasmus-plus/statistics/ar2021/erasmus-annual-report-2021-statistical-annex.xlsx
+  HTTP 404 https://ec.europa.eu/assets/eac/erasmus-plus/statistics/ar2021/annual-report-statistical-annex-2021.xlsx
+  HTTP 404 https://ec.europa.eu/assets/eac/erasmus-plus/statistics/ar2022/annual-report-2022-statistical-annex.xlsx
+  HTTP 404 https://ec.europa.eu/assets/eac/erasmus-plus/statistics/ar2022/erasmus-annual-report-2022-statistical-annex.xlsx
+  HTTP 404 https://ec.europa.eu/assets/eac/erasmus-plus/statistics/ar2022/annual-report-statistical-annex-2022.xlsx
+  OK annual-report-2023-statistical-annex.xlsx (20.8 MB)
+  OK annual-report-2024-statistical-annex.xlsx (20.8 MB)
+  HTTP 404 https://ec.europa.eu/assets/eac/erasmus-plus/statistics/ar2025/annual-report-2025-statistical-annex.xlsx
+  HTTP 404 https://ec.europa.eu/assets/eac/erasmus-plus/statistics/ar2025/erasmus-annual-report-2025-statistical-annex.xlsx
+  HTTP 404 https://ec.europa.eu/assets/eac/erasmus-plus/statistics/ar2025/annual-report-statistical-annex-2025.xlsx
+
+### run 2026-11-29T20:26:38+00:00 steps=['erasmus_plus']
+== Erasmus+ KA1 mobility raw data
+  OK data-dictionary-mobility-periods.xlsx (0.0 MB)
+  OK Erasmus-KA1-Mobility-Data-2014.xlsx (21.4 MB)
+  HTTP 404 https://ec.europa.eu/assets/eac/erasmus-plus/statistics/mobility/Erasmus-KA1-Mobility-Data-2014-1.xlsx
+  HTTP 404 https://ec.europa.eu/assets/eac/erasmus-plus/statistics/mobility/Erasmus-KA1-Mobility-Data-2014-2.xlsx
+  HTTP 404 https://ec.europa.eu/assets/eac/erasmus-plus/statistics/mobility/Erasmus-KA1-Mobility-Data-2014-3.xlsx
+  HTTP 404 https://ec.europa.eu/assets/eac/erasmus-plus/statistics/mobility/Erasmus-KA1-Mobility-Data-2014-part1.xlsx
+  HTTP 404 https://ec.europa.eu/assets/eac/erasmus-plus/statistics/mobility/Erasmus-KA1-Mobility-Data-2014-part2.xlsx
+  HTTP 404 https://ec.europa.eu/assets/eac/erasmus-plus/statistics/mobility/Erasmus-KA1-Mobility-Data-2014-part3.xlsx
+  read Erasmus-KA1-Mobility-Data-2014.xlsx[Erasmus+ 2014 KA1 MFF 14-20]: 235,702 rows
+  -> erasmus_plus_ka1_2014.parquet: 235,702 rows, 2.5 MB
+  OK Erasmus-KA1-Mobility-Data-2015.xlsx (50.0 MB)
+  HTTP 404 https://ec.europa.eu/assets/eac/erasmus-plus/statistics/mobility/Erasmus-KA1-Mobility-Data-2015-1.xlsx
+  HTTP 404 https://ec.europa.eu/assets/eac/erasmus-plus/statistics/mobility/Erasmus-KA1-Mobility-Data-2015-2.xlsx
+  HTTP 404 https://ec.europa.eu/assets/eac/erasmus-plus/statistics/mobility/Erasmus-KA1-Mobility-Data-2015-3.xlsx
+  HTTP 404 https://ec.europa.eu/assets/eac/erasmus-plus/statistics/mobility/Erasmus-KA1-Mobility-Data-2015-part1.xlsx
+  HTTP 404 https://ec.europa.eu/assets/eac/erasmus-plus/statistics/mobility/Erasmus-KA1-Mobility-Data-2015-part2.xlsx
+  HTTP 404 https://ec.europa.eu/assets/eac/erasmus-plus/statistics/mobility/Erasmus-KA1-Mobility-Data-2015-part3.xlsx
+  read Erasmus-KA1-Mobility-Data-2015.xlsx[E+ 2015 KA1 MFF 14-20 ]: 553,475 rows
+  -> erasmus_plus_ka1_2015.parquet: 553,475 rows, 7.1 MB
+  OK Erasmus-KA1-Mobility-Data-2016.xlsx (54.7 MB)
+  HTTP 404 https://ec.europa.eu/assets/eac/erasmus-plus/statistics/mobility/Erasmus-KA1-Mobility-Data-2016-1.xlsx
+  HTTP 404 https://ec.europa.eu/assets/eac/erasmus-plus/statistics/mobility/Erasmus-KA1-Mobility-Data-2016-2.xlsx
+  HTTP 404 https://ec.europa.eu/assets/eac/erasmus-plus/statistics/mobility/Erasmus-KA1-Mobility-Data-2016-3.xlsx
+  HTTP 404 https://ec.europa.eu/assets/eac/erasmus-plus/statistics/mobility/Erasmus-KA1-Mobility-Data-2016-part1.xlsx
+  HTTP 404 https://ec.europa.eu/assets/eac/erasmus-plus/statistics/mobility/Erasmus-KA1-Mobility-Data-2016-part2.xlsx
+  HTTP 404 https://ec.europa.eu/assets/eac/erasmus-plus/statistics/mobility/Erasmus-KA1-Mobility-Data-2016-part3.xlsx
+  read Erasmus-KA1-Mobility-Data-2016.xlsx[E+ 2016 KA1 MFF 14-20]: 603,003 rows
+  -> erasmus_plus_ka1_2016.parquet: 603,003 rows, 8.0 MB
+  OK Erasmus-KA1-Mobility-Data-2017.xlsx (58.4 MB)
+  HTTP 404 https://ec.europa.eu/assets/eac/erasmus-plus/statistics/mobility/Erasmus-KA1-Mobility-Data-2017-1.xlsx
+  HTTP 404 https://ec.europa.eu/assets/eac/erasmus-plus/statistics/mobility/Erasmus-KA1-Mobility-Data-2017-2.xlsx
+  HTTP 404 https://ec.europa.eu/assets/eac/erasmus-plus/statistics/mobility/Erasmus-KA1-Mobility-Data-2017-3.xlsx
+  HTTP 404 https://ec.europa.eu/assets/eac/erasmus-plus/statistics/mobility/Erasmus-KA1-Mobility-Data-2017-part1.xlsx
+  HTTP 404 https://ec.europa.eu/assets/eac/erasmus-plus/statistics/mobility/Erasmus-KA1-Mobility-Data-2017-part2.xlsx
+  HTTP 404 https://ec.europa.eu/assets/eac/erasmus-plus/statistics/mobility/Erasmus-KA1-Mobility-Data-2017-part3.xlsx
+  read Erasmus-KA1-Mobility-Data-2017.xlsx[E+ 2017 KA1 MFF 14-20]: 643,036 rows
+  -> erasmus_plus_ka1_2017.parquet: 643,036 rows, 8.7 MB
+  OK Erasmus-KA1-Mobility-Data-2018.xlsx (62.8 MB)
+  HTTP 404 https://ec.europa.eu/assets/eac/erasmus-plus/statistics/mobility/Erasmus-KA1-Mobility-Data-2018-1.xlsx
+  HTTP 404 https://ec.europa.eu/assets/eac/erasmus-plus/statistics/mobility/Erasmus-KA1-Mobility-Data-2018-2.xlsx
+  HTTP 404 https://ec.europa.eu/assets/eac/erasmus-plus/statistics/mobility/Erasmus-KA1-Mobility-Data-2018-3.xlsx
+  HTTP 404 https://ec.europa.eu/assets/eac/erasmus-plus/statistics/mobility/Erasmus-KA1-Mobility-Data-2018-part1.xlsx
+  HTTP 404 https://ec.europa.eu/assets/eac/erasmus-plus/statistics/mobility/Erasmus-KA1-Mobility-Data-2018-part2.xlsx
+  HTTP 404 https://ec.europa.eu/assets/eac/erasmus-plus/statistics/mobility/Erasmus-KA1-Mobility-Data-2018-part3.xlsx
+  read Erasmus-KA1-Mobility-Data-2018.xlsx[E+ 2018 KA1 MFF 14-20]: 690,757 rows
+  -> erasmus_plus_ka1_2018.parquet: 690,757 rows, 9.3 MB
+  OK Erasmus-KA1-Mobility-Data-2019.xlsx (67.1 MB)
+  HTTP 404 https://ec.europa.eu/assets/eac/erasmus-plus/statistics/mobility/Erasmus-KA1-Mobility-Data-2019-1.xlsx
+  HTTP 404 https://ec.europa.eu/assets/eac/erasmus-plus/statistics/mobility/Erasmus-KA1-Mobility-Data-2019-2.xlsx
+  HTTP 404 https://ec.europa.eu/assets/eac/erasmus-plus/statistics/mobility/Erasmus-KA1-Mobility-Data-2019-3.xlsx
+  HTTP 404 https://ec.europa.eu/assets/eac/erasmus-plus/statistics/mobility/Erasmus-KA1-Mobility-Data-2019-part1.xlsx
+  HTTP 404 https://ec.europa.eu/assets/eac/erasmus-plus/statistics/mobility/Erasmus-KA1-Mobility-Data-2019-part2.xlsx
+  HTTP 404 https://ec.europa.eu/assets/eac/erasmus-plus/statistics/mobility/Erasmus-KA1-Mobility-Data-2019-part3.xlsx
+  read Erasmus-KA1-Mobility-Data-2019.xlsx[E+ 2019 KA1 MFF 14-20]: 739,730 rows
+  -> erasmus_plus_ka1_2019.parquet: 739,730 rows, 10.0 MB
+  OK Erasmus-KA1-Mobility-Data-2020.xlsx (24.2 MB)
+  HTTP 404 https://ec.europa.eu/assets/eac/erasmus-plus/statistics/mobility/Erasmus-KA1-Mobility-Data-2020-1.xlsx
+  HTTP 404 https://ec.europa.eu/assets/eac/erasmus-plus/statistics/mobility/Erasmus-KA1-Mobility-Data-2020-2.xlsx
+  HTTP 404 https://ec.europa.eu/assets/eac/erasmus-plus/statistics/mobility/Erasmus-KA1-Mobility-Data-2020-3.xlsx
+  HTTP 404 https://ec.europa.eu/assets/eac/erasmus-plus/statistics/mobility/Erasmus-KA1-Mobility-Data-2020-part1.xlsx
+  HTTP 404 https://ec.europa.eu/assets/eac/erasmus-plus/statistics/mobility/Erasmus-KA1-Mobility-Data-2020-part2.xlsx
+  HTTP 404 https://ec.europa.eu/assets/eac/erasmus-plus/statistics/mobility/Erasmus-KA1-Mobility-Data-2020-part3.xlsx
+  read Erasmus-KA1-Mobility-Data-2020.xlsx[KA1 mobilities 2020]: 277,553 rows
+  -> erasmus_plus_ka1_2020.parquet: 277,553 rows, 3.5 MB
+  OK Erasmus-KA1-Mobility-Data-2021.xlsx (39.7 MB)
+  HTTP 404 https://ec.europa.eu/assets/eac/erasmus-plus/statistics/mobility/Erasmus-KA1-Mobility-Data-2021-1.xlsx
+  HTTP 404 https://ec.europa.eu/assets/eac/erasmus-plus/statistics/mobility/Erasmus-KA1-Mobility-Data-2021-2.xlsx
+  HTTP 404 https://ec.europa.eu/assets/eac/erasmus-plus/statistics/mobility/Erasmus-KA1-Mobility-Data-2021-3.xlsx
+  HTTP 404 https://ec.europa.eu/assets/eac/erasmus-plus/statistics/mobility/Erasmus-KA1-Mobility-Data-2021-part1.xlsx
+  HTTP 404 https://ec.europa.eu/assets/eac/erasmus-plus/statistics/mobility/Erasmus-KA1-Mobility-Data-2021-part2.xlsx
+  HTTP 404 https://ec.europa.eu/assets/eac/erasmus-plus/statistics/mobility/Erasmus-KA1-Mobility-Data-2021-part3.xlsx
+  read Erasmus-KA1-Mobility-Data-2021.xlsx[KA1 mobilities 2021]: 467,075 rows
+  -> erasmus_plus_ka1_2021.parquet: 467,075 rows, 5.5 MB
+  OK Erasmus-KA1-Mobility-Data-2022.xlsx (72.2 MB)
+  HTTP 404 https://ec.europa.eu/assets/eac/erasmus-plus/statistics/mobility/Erasmus-KA1-Mobility-Data-2022-1.xlsx
+  HTTP 404 https://ec.europa.eu/assets/eac/erasmus-plus/statistics/mobility/Erasmus-KA1-Mobility-Data-2022-2.xlsx
+  HTTP 404 https://ec.europa.eu/assets/eac/erasmus-plus/statistics/mobility/Erasmus-KA1-Mobility-Data-2022-3.xlsx
+  HTTP 404 https://ec.europa.eu/assets/eac/erasmus-plus/statistics/mobility/Erasmus-KA1-Mobility-Data-2022-part1.xlsx
+  HTTP 404 https://ec.europa.eu/assets/eac/erasmus-plus/statistics/mobility/Erasmus-KA1-Mobility-Data-2022-part2.xlsx
+  HTTP 404 https://ec.europa.eu/assets/eac/erasmus-plus/statistics/mobility/Erasmus-KA1-Mobility-Data-2022-part3.xlsx
+  read Erasmus-KA1-Mobility-Data-2022.xlsx[KA1 mobilities 2022]: 867,767 rows
+  -> erasmus_plus_ka1_2022.parquet: 867,767 rows, 9.3 MB
+  OK Erasmus-KA1-Mobility-Data-2023.xlsx (75.2 MB)
+  HTTP 404 https://ec.europa.eu/assets/eac/erasmus-plus/statistics/mobility/Erasmus-KA1-Mobility-Data-2023-1.xlsx
+  HTTP 404 https://ec.europa.eu/assets/eac/erasmus-plus/statistics/mobility/Erasmus-KA1-Mobility-Data-2023-2.xlsx
+  HTTP 404 https://ec.europa.eu/assets/eac/erasmus-plus/statistics/mobility/Erasmus-KA1-Mobility-Data-2023-3.xlsx
+  HTTP 404 https://ec.europa.eu/assets/eac/erasmus-plus/statistics/mobility/Erasmus-KA1-Mobility-Data-2023-part1.xlsx
+  HTTP 404 https://ec.europa.eu/assets/eac/erasmus-plus/statistics/mobility/Erasmus-KA1-Mobility-Data-2023-part2.xlsx
+  HTTP 404 https://ec.europa.eu/assets/eac/erasmus-plus/statistics/mobility/Erasmus-KA1-Mobility-Data-2023-part3.xlsx
+  read Erasmus-KA1-Mobility-Data-2023.xlsx[KA1 mobilities 2023]: 926,144 rows
+  -> erasmus_plus_ka1_2023.parquet: 926,144 rows, 9.0 MB
+  OK Erasmus-KA1-Mobility-Data-2024.xlsx (77.3 MB)
+  HTTP 404 https://ec.europa.eu/assets/eac/erasmus-plus/statistics/mobility/Erasmus-KA1-Mobility-Data-2024-1.xlsx
+  HTTP 404 https://ec.europa.eu/assets/eac/erasmus-plus/statistics/mobility/Erasmus-KA1-Mobility-Data-2024-2.xlsx
+  HTTP 404 https://ec.europa.eu/assets/eac/erasmus-plus/statistics/mobility/Erasmus-KA1-Mobility-Data-2024-3.xlsx
+  HTTP 404 https://ec.europa.eu/assets/eac/erasmus-plus/statistics/mobility/Erasmus-KA1-Mobility-Data-2024-part1.xlsx
+  HTTP 404 https://ec.europa.eu/assets/eac/erasmus-plus/statistics/mobility/Erasmus-KA1-Mobility-Data-2024-part2.xlsx
+  HTTP 404 https://ec.europa.eu/assets/eac/erasmus-plus/statistics/mobility/Erasmus-KA1-Mobility-Data-2024-part3.xlsx
+  read Erasmus-KA1-Mobility-Data-2024.xlsx[KA1 mobilities 2024]: 952,741 rows
+  -> erasmus_plus_ka1_2024.parquet: 952,741 rows, 9.0 MB
+  HTTP 404 https://ec.europa.eu/assets/eac/erasmus-plus/statistics/mobility/Erasmus-KA1-Mobility-Data-2025.xlsx
+  HTTP 404 https://ec.europa.eu/assets/eac/erasmus-plus/statistics/mobility/Erasmus-KA1-Mobility-Data-2025-1.xlsx
+  HTTP 404 https://ec.europa.eu/assets/eac/erasmus-plus/statistics/mobility/Erasmus-KA1-Mobility-Data-2025-2.xlsx
+  HTTP 404 https://ec.europa.eu/assets/eac/erasmus-plus/statistics/mobility/Erasmus-KA1-Mobility-Data-2025-3.xlsx
+  HTTP 404 https://ec.europa.eu/assets/eac/erasmus-plus/statistics/mobility/Erasmus-KA1-Mobility-Data-2025-part1.xlsx
+  HTTP 404 https://ec.europa.eu/assets/eac/erasmus-plus/statistics/mobility/Erasmus-KA1-Mobility-Data-2025-part2.xlsx
+  HTTP 404 https://ec.europa.eu/assets/eac/erasmus-plus/statistics/mobility/Erasmus-KA1-Mobility-Data-2025-part3.xlsx
+  no file found for 2025
+
+### run 2026-11-29T20:41:45+00:00 steps=['eter', 'annual']
+== ETER public API
+  OK eter_full_flattened.json (812.3 MB)
+  -> eter_full.parquet: 38,024 rows, 20.6 MB
+== Erasmus+ annual report statistical annexes
+  HTTP 404 https://ec.europa.eu/assets/eac/erasmus-plus/statistics/ar2014/annual-report-2014-statistical-annex.xlsx
+  HTTP 404 https://ec.europa.eu/assets/eac/erasmus-plus/statistics/ar2014/erasmus-annual-report-2014-statistical-annex.xlsx
+  HTTP 404 https://ec.europa.eu/assets/eac/erasmus-plus/statistics/ar2014/annual-report-statistical-annex-2014.xlsx
+  HTTP 404 https://ec.europa.eu/assets/eac/erasmus-plus/statistics/ar2015/annual-report-2015-statistical-annex.xlsx
+  HTTP 404 https://ec.europa.eu/assets/eac/erasmus-plus/statistics/ar2015/erasmus-annual-report-2015-statistical-annex.xlsx
+  HTTP 404 https://ec.europa.eu/assets/eac/erasmus-plus/statistics/ar2015/annual-report-statistical-annex-2015.xlsx
+  HTTP 404 https://ec.europa.eu/assets/eac/erasmus-plus/statistics/ar2016/annual-report-2016-statistical-annex.xlsx
+  HTTP 404 https://ec.europa.eu/assets/eac/erasmus-plus/statistics/ar2016/erasmus-annual-report-2016-statistical-annex.xlsx
+  HTTP 404 https://ec.europa.eu/assets/eac/erasmus-plus/statistics/ar2016/annual-report-statistical-annex-2016.xlsx
+  HTTP 404 https://ec.europa.eu/assets/eac/erasmus-plus/statistics/ar2017/annual-report-2017-statistical-annex.xlsx
+  HTTP 404 https://ec.europa.eu/assets/eac/erasmus-plus/statistics/ar2017/erasmus-annual-report-2017-statistical-annex.xlsx
+  HTTP 404 https://ec.europa.eu/assets/eac/erasmus-plus/statistics/ar2017/annual-report-statistical-annex-2017.xlsx
+  HTTP 404 https://ec.europa.eu/assets/eac/erasmus-plus/statistics/ar2018/annual-report-2018-statistical-annex.xlsx
+  HTTP 404 https://ec.europa.eu/assets/eac/erasmus-plus/statistics/ar2018/erasmus-annual-report-2018-statistical-annex.xlsx
+  HTTP 404 https://ec.europa.eu/assets/eac/erasmus-plus/statistics/ar2018/annual-report-statistical-annex-2018.xlsx
+  HTTP 404 https://ec.europa.eu/assets/eac/erasmus-plus/statistics/ar2019/annual-report-2019-statistical-annex.xlsx
+  HTTP 404 https://ec.europa.eu/assets/eac/erasmus-plus/statistics/ar2019/erasmus-annual-report-2019-statistical-annex.xlsx
+  HTTP 404 https://ec.europa.eu/assets/eac/erasmus-plus/statistics/ar2019/annual-report-statistical-annex-2019.xlsx
+  HTTP 404 https://ec.europa.eu/assets/eac/erasmus-plus/statistics/ar2020/annual-report-2020-statistical-annex.xlsx
+  HTTP 404 https://ec.europa.eu/assets/eac/erasmus-plus/statistics/ar2020/erasmus-annual-report-2020-statistical-annex.xlsx
+  HTTP 404 https://ec.europa.eu/assets/eac/erasmus-plus/statistics/ar2020/annual-report-statistical-annex-2020.xlsx
+  HTTP 404 https://ec.europa.eu/assets/eac/erasmus-plus/statistics/ar2021/annual-report-2021-statistical-annex.xlsx
+  HTTP 404 https://ec.europa.eu/assets/eac/erasmus-plus/statistics/ar2021/erasmus-annual-report-2021-statistical-annex.xlsx
+  HTTP 404 https://ec.europa.eu/assets/eac/erasmus-plus/statistics/ar2021/annual-report-statistical-annex-2021.xlsx
+  HTTP 404 https://ec.europa.eu/assets/eac/erasmus-plus/statistics/ar2022/annual-report-2022-statistical-annex.xlsx
+  HTTP 404 https://ec.europa.eu/assets/eac/erasmus-plus/statistics/ar2022/erasmus-annual-report-2022-statistical-annex.xlsx
+  HTTP 404 https://ec.europa.eu/assets/eac/erasmus-plus/statistics/ar2022/annual-report-statistical-annex-2022.xlsx
+  OK annual-report-2023-statistical-annex.xlsx (20.8 MB)
+  OK annual-report-2024-statistical-annex.xlsx (20.8 MB)
+  HTTP 404 https://ec.europa.eu/assets/eac/erasmus-plus/statistics/ar2025/annual-report-2025-statistical-annex.xlsx
+  HTTP 404 https://ec.europa.eu/assets/eac/erasmus-plus/statistics/ar2025/erasmus-annual-report-2025-statistical-annex.xlsx
+  HTTP 404 https://ec.europa.eu/assets/eac/erasmus-plus/statistics/ar2025/annual-report-statistical-annex-2025.xlsx
+
+### run 2026-11-29T20:42:41+00:00 steps=['eche', 'alliances']
+== ECHE holders 2021-2027
+  candidates: []
+== European Universities alliances (NEOLAIA open data)
+  OK universities-of-european-alliances.csv (0.2 MB)
+  parse failed: 'utf-8' codec can't decode byte 0xe7 in position 758: invalid continuation byte
+  CKAN failed for european-university-alliances: 'result'
+
+### run 2026-11-29T20:44:31+00:00 steps=['eche', 'alliances']
+== ECHE holders 2021-2027
+  candidates: ['https://erasmus-plus.ec.europa.eu/sites/default/files/2026-09/List%20of%20Accredited%20HEIs%20within%20the%20Erasmus%2B%20Programme%202021-2027%20-24092026_0.xlsx']
+  OK eche_2021_2027.xlsx (1.0 MB)
+  -> eche_2021_2027.parquet: 6,564 rows, 0.5 MB
+== European Universities alliances (NEOLAIA open data)
+  OK universities-of-european-alliances.csv (0.2 MB)
+  -> alliances_universities_of_european_alliances.parquet: 591 rows, 0.1 MB
+  CKAN failed for european-university-alliances: 'result'
+
+### run 2026-11-29T20:53:13+00:00 steps=['ror']
+== ROR data dump (Zenodo)
+  latest ROR release: v2.16-2026-11-19-ror-data.zip (record 24378467)
+  OK v2.16-2026-11-19-ror-data.zip (40.9 MB)
+  -> ror_v2.16.parquet: 77,844 rows, 8.1 MB

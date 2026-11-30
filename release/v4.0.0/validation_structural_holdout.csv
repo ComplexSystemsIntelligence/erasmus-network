@@ -1,0 +1,7 @@
+sample,seed,n,decided,decision_rate,precision
+acronym strings,1,300,143,0.477,0.951
+acronym strings,2,300,144,0.48,0.986
+acronym strings,3,300,153,0.51,0.961
+full-name strings,1,300,101,0.337,0.97
+full-name strings,2,300,106,0.353,0.981
+full-name strings,3,300,108,0.36,0.972

@@ -1,0 +1,595 @@
+{
+ "profile": "data-package",
+ "name": "erasmus-mobility-network",
+ "version": "4.0.0",
+ "title": "The Erasmus mobility network of European higher education institutions, 2008-2024",
+ "description": "Multilayer, longitudinal and spatial network of Erasmus (LLP 2008/09-2013/14) and Erasmus+ (2014-2024) mobility between European higher education institutions, linked to ECHE, ETER/EHESO and ROR.",
+ "licenses": [
+  {
+   "name": "CC-BY-4.0",
+   "path": "https://creativecommons.org/licenses/by/4.0/"
+  }
+ ],
+ "contributors": [
+  {
+   "title": "László Gadár",
+   "role": "author"
+  },
+  {
+   "title": "Zsolt T. Kosztyán",
+   "role": "author"
+  },
+  {
+   "title": "András Telcs",
+   "role": "author"
+  },
+  {
+   "title": "János Abonyi",
+   "role": "contact"
+  }
+ ],
+ "sources": [
+  {
+   "title": "Erasmus+ mobility data (DG EAC)",
+   "path": "https://erasmus-plus.ec.europa.eu/resources-and-tools/factsheets-statistics-evaluations/statistics/for-researchers"
+  },
+  {
+   "title": "2020 release (Mendeley Data v3)",
+   "path": "https://doi.org/10.17632/vnxdvh6998.3"
+  },
+  {
+   "title": "ETER/EHESO",
+   "path": "https://eter-project.com"
+  },
+  {
+   "title": "ROR",
+   "path": "https://ror.org"
+  },
+  {
+   "title": "Overture Maps",
+   "path": "https://overturemaps.org"
+  }
+ ],
+ "resources": [
+  {
+   "name": "nodes",
+   "path": "nodes.parquet",
+   "format": "parquet",
+   "description": "Institutions and other organisations.",
+   "schema": {
+    "fields": [
+     {
+      "name": "node_id",
+      "type": "string",
+      "description": "Node identifier: 'EC:<Erasmus code>' (HEI with an Erasmus code), 'ROR:<id>' (partner-country HEI), 'U:<country>|<city>|<normalised name>' (organisation not linked to the register), 'UNK:<country>|<city>' (organisation name missing in the source) or 'UNK:<country>' (LLP unknown partner)."
+     },
+     {
+      "name": "out_participants",
+      "type": "integer",
+      "description": "Participants sent, all years and layers."
+     },
+     {
+      "name": "in_participants",
+      "type": "integer",
+      "description": "Participants received, all years and layers."
+     },
+     {
+      "name": "first_academic_year",
+      "type": "string",
+      "description": "First academic year with mobility."
+     },
+     {
+      "name": "last_academic_year",
+      "type": "string",
+      "description": "Last academic year with mobility."
+     },
+     {
+      "name": "node_type",
+      "type": "string",
+      "description": "HEI (Erasmus code) | HEI (ROR, partner country) | unresolved organisation | unknown organisation (missing name)."
+     },
+     {
+      "name": "name",
+      "type": "string",
+      "description": "Name (ETER local name when available, otherwise a register name or the most frequent raw string)."
+     },
+     {
+      "name": "name_en",
+      "type": "string",
+      "description": "English name from ETER/EHESO."
+     },
+     {
+      "name": "country",
+      "type": "string",
+      "description": "Country, EU convention (EL = Greece, UK = United Kingdom)."
+     },
+     {
+      "name": "city",
+      "type": "string",
+      "description": "City (register or source spelling)."
+     },
+     {
+      "name": "erasmus_code",
+      "type": "string",
+      "description": "Erasmus institution code (normalised: single spaces)."
+     },
+     {
+      "name": "pic",
+      "type": "string",
+      "description": "Participant Identification Code (ECHE 2021-2027 list)."
+     },
+     {
+      "name": "oid",
+      "type": "string",
+      "description": "Organisation ID (ECHE 2021-2027 list)."
+     },
+     {
+      "name": "eter_id",
+      "type": "string",
+      "description": "ETER/EHESO institution identifier (when the link is unique)."
+     },
+     {
+      "name": "eter_ids_all",
+      "type": "string",
+      "description": "All ETER identifiers linked to the Erasmus code (semicolon separated)."
+     },
+     {
+      "name": "ror_id",
+      "type": "string",
+      "description": "Research Organization Registry identifier (URL)."
+     },
+     {
+      "name": "grid_id",
+      "type": "string",
+      "description": "GRID identifier (from the 2020 release or ROR)."
+     },
+     {
+      "name": "website",
+      "type": "string",
+      "description": "Website (ECHE or ROR)."
+     },
+     {
+      "name": "lat",
+      "type": "number",
+      "description": "Latitude (WGS84)."
+     },
+     {
+      "name": "lon",
+      "type": "number",
+      "description": "Longitude (WGS84)."
+     },
+     {
+      "name": "coord_source",
+      "type": "string",
+      "description": "Source of the coordinates: ETER | 2020 release | ROR (city level)."
+     },
+     {
+      "name": "nuts2",
+      "type": "string",
+      "description": "NUTS 2 code (ETER)."
+     },
+     {
+      "name": "nuts3",
+      "type": "string",
+      "description": "NUTS 3 code (ETER)."
+     },
+     {
+      "name": "eter_legal_status",
+      "type": "string",
+      "description": "ETER legal status code (0 public, 1 private government-dependent, 2 private independent)."
+     },
+     {
+      "name": "in_eche_2021_2027",
+      "type": "boolean",
+      "description": "True if the code is in the ECHE 2021-2027 list (24 Sep 2026)."
+     },
+     {
+      "name": "in_2020_release",
+      "type": "boolean",
+      "description": "True if the code was a node of the 2020 release (v3)."
+     },
+     {
+      "name": "harmonised_id",
+      "type": "string",
+      "description": "Identifier of the institution across mergers and double codes (component of codes linked by ETER, named after the current ECHE holder)."
+     },
+     {
+      "name": "alliance",
+      "type": "string",
+      "description": "European Universities alliance(s) recorded by ETER/EHESO."
+     },
+     {
+      "name": "kekva",
+      "type": "boolean",
+      "description": "True for the 21 Hungarian universities maintained by public interest trusts (Council Implementing Decision (EU) 2022/2506)."
+     },
+     {
+      "name": "alliance_call_year",
+      "type": "number",
+      "description": "First year in which ETER/EHESO records membership of the alliance."
+     },
+     {
+      "name": "poi_bar_1000m",
+      "type": "number",
+      "description": "Overture Maps places of group 'bar' within 1000 m of the institution."
+     },
+     {
+      "name": "poi_culture_1000m",
+      "type": "number",
+      "description": "Overture Maps places of group 'culture' within 1000 m of the institution."
+     },
+     {
+      "name": "poi_food_1000m",
+      "type": "number",
+      "description": "Overture Maps places of group 'food' within 1000 m of the institution."
+     },
+     {
+      "name": "poi_green_1000m",
+      "type": "number",
+      "description": "Overture Maps places of group 'green' within 1000 m of the institution."
+     },
+     {
+      "name": "poi_bar_250m",
+      "type": "number",
+      "description": "Overture Maps places of group 'bar' within 250 m of the institution."
+     },
+     {
+      "name": "poi_culture_250m",
+      "type": "number",
+      "description": "Overture Maps places of group 'culture' within 250 m of the institution."
+     },
+     {
+      "name": "poi_food_250m",
+      "type": "number",
+      "description": "Overture Maps places of group 'food' within 250 m of the institution."
+     },
+     {
+      "name": "poi_green_250m",
+      "type": "number",
+      "description": "Overture Maps places of group 'green' within 250 m of the institution."
+     }
+    ]
+   }
+  },
+  {
+   "name": "edges_yearly",
+   "path": "edges_yearly.parquet",
+   "format": "parquet",
+   "description": "Directed weighted edges per academic year, layer and dimension.",
+   "schema": {
+    "fields": [
+     {
+      "name": "academic_year",
+      "type": "string",
+      "description": "Academic year of the start of mobility (a year starts on 1 June), e.g. 2014/15."
+     },
+     {
+      "name": "layer",
+      "type": "string",
+      "description": "SMS student mobility for studies | SMT student traineeship | STA staff teaching | STT staff training."
+     },
+     {
+      "name": "dimension",
+      "type": "string",
+      "description": "intra (between programme countries) | international (to/from partner countries)."
+     },
+     {
+      "name": "s_node",
+      "type": "string",
+      "description": "Sending node."
+     },
+     {
+      "name": "r_node",
+      "type": "string",
+      "description": "Receiving node."
+     },
+     {
+      "name": "participants",
+      "type": "integer",
+      "description": "Number of participants."
+     },
+     {
+      "name": "female",
+      "type": "integer",
+      "description": "Number of female participants."
+     },
+     {
+      "name": "short_term",
+      "type": "integer",
+      "description": "Participants with a short stay (student mobility < 60 days; all staff mobility)."
+     },
+     {
+      "name": "mean_duration_days",
+      "type": "number",
+      "description": "Mean duration in days."
+     },
+     {
+      "name": "s_harmonised",
+      "type": "string",
+      "description": "Harmonised identifier of the sending node."
+     },
+     {
+      "name": "r_harmonised",
+      "type": "string",
+      "description": "Harmonised identifier of the receiving node."
+     }
+    ]
+   }
+  },
+  {
+   "name": "linkage_audit",
+   "path": "linkage_audit.parquet",
+   "format": "parquet",
+   "description": "Organisation strings of the Erasmus+ records and linkage decisions.",
+   "schema": {
+    "fields": [
+     {
+      "name": "country",
+      "type": "string",
+      "description": "Country, EU convention (EL = Greece, UK = United Kingdom)."
+     },
+     {
+      "name": "city",
+      "type": "string",
+      "description": "City (register or source spelling)."
+     },
+     {
+      "name": "org",
+      "type": "string",
+      "description": "Organisation string."
+     },
+     {
+      "name": "n",
+      "type": "integer",
+      "description": "Participants with this string."
+     },
+     {
+      "name": "sides",
+      "type": "string",
+      "description": "S sending, R receiving, RS both."
+     },
+     {
+      "name": "node_id",
+      "type": "string",
+      "description": "Node identifier: 'EC:<Erasmus code>' (HEI with an Erasmus code), 'ROR:<id>' (partner-country HEI), 'U:<country>|<city>|<normalised name>' (organisation not linked to the register), 'UNK:<country>|<city>' (organisation name missing in the source) or 'UNK:<country>' (LLP unknown partner)."
+     },
+     {
+      "name": "tier",
+      "type": "string",
+      "description": "Confidence tier: A exact name, B explicit acronym or strong fuzzy, C weaker lexical evidence or name propagation, S structural."
+     },
+     {
+      "name": "rule",
+      "type": "string",
+      "description": "Rule that took the decision."
+     },
+     {
+      "name": "name_score",
+      "type": "number",
+      "description": "Best fuzzy name score (0-100)."
+     },
+     {
+      "name": "s_cos",
+      "type": "number",
+      "description": "Cosine similarity of partner profiles (structural step)."
+     },
+     {
+      "name": "string_id",
+      "type": "string",
+      "description": "Identifier of the organisation string (U: node id)."
+     }
+    ]
+   }
+  },
+  {
+   "name": "mobility_records",
+   "path": [
+    "mobility_records/mobility_2008-09.parquet",
+    "mobility_records/mobility_2009-10.parquet",
+    "mobility_records/mobility_2010-11.parquet",
+    "mobility_records/mobility_2011-12.parquet",
+    "mobility_records/mobility_2012-13.parquet",
+    "mobility_records/mobility_2013-14.parquet",
+    "mobility_records/mobility_2014-15.parquet",
+    "mobility_records/mobility_2015-16.parquet",
+    "mobility_records/mobility_2016-17.parquet",
+    "mobility_records/mobility_2017-18.parquet",
+    "mobility_records/mobility_2018-19.parquet",
+    "mobility_records/mobility_2019-20.parquet",
+    "mobility_records/mobility_2020-21.parquet",
+    "mobility_records/mobility_2021-22.parquet",
+    "mobility_records/mobility_2022-23.parquet",
+    "mobility_records/mobility_2023-24.parquet",
+    "mobility_records/mobility_2024-25.parquet"
+   ],
+   "format": "parquet",
+   "description": "Harmonised record-level mobility table, one file per academic year.",
+   "schema": {
+    "fields": [
+     {
+      "name": "source",
+      "type": "string",
+      "description": "LLP Erasmus | Erasmus+."
+     },
+     {
+      "name": "period",
+      "type": "string",
+      "description": "LLP 2007-2013 | E+ 2014-2020 | E+ 2021-2027."
+     },
+     {
+      "name": "academic_year",
+      "type": "string",
+      "description": "Academic year of the start of mobility (a year starts on 1 June), e.g. 2014/15."
+     },
+     {
+      "name": "academic_year_reported",
+      "type": "string",
+      "description": "Academic year as reported in the source."
+     },
+     {
+      "name": "calendar_year",
+      "type": "integer",
+      "description": "Calendar year of the Erasmus+ source file (start year)."
+     },
+     {
+      "name": "start_month",
+      "type": "string",
+      "description": "Start month (YYYY-MM), Erasmus+ only."
+     },
+     {
+      "name": "activity",
+      "type": "string",
+      "description": "Activity label of the source."
+     },
+     {
+      "name": "layer",
+      "type": "string",
+      "description": "SMS student mobility for studies | SMT student traineeship | STA staff teaching | STT staff training."
+     },
+     {
+      "name": "dimension",
+      "type": "string",
+      "description": "intra (between programme countries) | international (to/from partner countries)."
+     },
+     {
+      "name": "short_term",
+      "type": "boolean",
+      "description": "Participants with a short stay (student mobility < 60 days; all staff mobility)."
+     },
+     {
+      "name": "duration_days",
+      "type": "number",
+      "description": "Duration in days (LLP students: months x 30.44)."
+     },
+     {
+      "name": "field_h",
+      "type": "string",
+      "description": "Harmonised broad field (ISCED 1997 groups)."
+     },
+     {
+      "name": "field_isced_f",
+      "type": "string",
+      "description": "ISCED-F 2013 field code (Erasmus+)."
+     },
+     {
+      "name": "level",
+      "type": "string",
+      "description": "Study level: S short cycle, 1 first, 2 second, 3 third cycle."
+     },
+     {
+      "name": "gender",
+      "type": "string",
+      "description": "F | M."
+     },
+     {
+      "name": "age",
+      "type": "number",
+      "description": "Age."
+     },
+     {
+      "name": "fewer_opp",
+      "type": "number",
+      "description": "1 if participant with fewer opportunities."
+     },
+     {
+      "name": "sending_country",
+      "type": "string",
+      "description": "Country of the sending organisation."
+     },
+     {
+      "name": "sending_city",
+      "type": "string",
+      "description": "City of the sending organisation (source)."
+     },
+     {
+      "name": "sending_org",
+      "type": "string",
+      "description": "Sending organisation as written in the source (Erasmus+)."
+     },
+     {
+      "name": "sending_code",
+      "type": "string",
+      "description": "Erasmus code of the sending HEI (LLP)."
+     },
+     {
+      "name": "s_node",
+      "type": "string",
+      "description": "Sending node."
+     },
+     {
+      "name": "receiving_country",
+      "type": "string",
+      "description": "Country of the receiving organisation."
+     },
+     {
+      "name": "receiving_city",
+      "type": "string",
+      "description": "City of the receiving organisation (source)."
+     },
+     {
+      "name": "receiving_org",
+      "type": "string",
+      "description": "Receiving organisation as written in the source (Erasmus+)."
+     },
+     {
+      "name": "receiving_code",
+      "type": "string",
+      "description": "Erasmus code of the receiving HEI (LLP)."
+     },
+     {
+      "name": "r_node",
+      "type": "string",
+      "description": "Receiving node."
+     },
+     {
+      "name": "participants",
+      "type": "integer",
+      "description": "Number of participants."
+     }
+    ]
+   }
+  },
+  {
+   "name": "crosswalk_identifiers",
+   "path": "crosswalk_identifiers.csv",
+   "format": "csv",
+   "description": "Erasmus code, PIC, OID, ETER, ROR, GRID and harmonised identifier."
+  },
+  {
+   "name": "alliance_membership_eter",
+   "path": "alliance_membership_eter.csv",
+   "format": "csv",
+   "description": "European Universities alliance membership with first year (ETER/EHESO)."
+  },
+  {
+   "name": "validation_coverage",
+   "path": "validation_coverage.csv",
+   "format": "csv",
+   "description": "Share of participants linked to institutions by year, layer and side."
+  },
+  {
+   "name": "validation_eter",
+   "path": "validation_eter.csv",
+   "format": "csv",
+   "description": "Agreement of institution-year counts with ETER/EHESO."
+  },
+  {
+   "name": "validation_structural_holdout",
+   "path": "validation_structural_holdout.csv",
+   "format": "csv",
+   "description": "Hold-out test of the structural linkage."
+  },
+  {
+   "name": "network_metrics",
+   "path": "network_metrics.csv",
+   "format": "csv",
+   "description": "Yearly network statistics of the institution network."
+  },
+  {
+   "name": "network_persistence_sms",
+   "path": "network_persistence_sms.csv",
+   "format": "csv",
+   "description": "Persistence of institution pairs between years (SMS)."
+  }
+ ]
+}
