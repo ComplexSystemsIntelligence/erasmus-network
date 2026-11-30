@@ -3,169 +3,201 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Erasmus mobility network of European HEIs, 2008–2024</title>
-<meta name="description" content="Interactive dashboard of the multilayer, longitudinal and spatial Erasmus and Erasmus+ mobility network of European higher education institutions (2008/09–2024/25).">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@600;800;900&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<title>Erasmus institution network 2008–2024</title>
+<meta name="description" content="Who exchanges students and staff with whom in European higher education: an institution-level, multilayer and regional view of Erasmus mobility, 2008/09–2024/25.">
 <link rel="stylesheet" href="style.css">
-</head>
-<body>
-<header class="hero">
-  <div class="wrap">
-    <div class="kicker">University of Pannonia · Complex Systems Research Group · <a href="https://www.abonyilab.com">abonyilab.com</a></div>
-    <h1>The Erasmus mobility network of European higher education institutions</h1>
-    <p class="lede">Students and staff exchanged between institutions from 2008/09 to 2024/25 — the LLP Erasmus and the Erasmus+ programmes harmonised into one institution-level, multilayer and spatial network, linked to ETER/EHESO and ROR.</p>
-    <div class="kpis" id="kpis"></div>
-  </div>
-  <svg class="band" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><polygon points="0,10 100,0 100,10"/></svg>
-</header>
-
-<nav class="tabs wrap" role="tablist">
-  <button role="tab" data-tab="overview" class="on">Overview</button>
-  <button role="tab" data-tab="map">Map</button>
-  <button role="tab" data-tab="countries">Countries</button>
-  <button role="tab" data-tab="institutions">Institutions</button>
-  <button role="tab" data-tab="changes">What changed</button>
-  <button role="tab" data-tab="data">Data &amp; method</button>
-</nav>
-
-<section class="filters wrap" id="filters">
-  <label>Academic year <select id="f-year"></select></label>
-  <label>Layer <select id="f-layer">
-    <option value="SMS">Student mobility for studies (SMS)</option>
-    <option value="SMT">Student traineeships (SMT)</option>
-    <option value="STA">Staff teaching (STA)</option>
-    <option value="STT">Staff training (STT)</option>
-  </select></label>
-  <label>Dimension <select id="f-dim">
-    <option value="all">All</option><option value="intra">Intra-European</option><option value="international">International (partner countries)</option>
-  </select></label>
-  <span class="note" id="f-note"></span>
-</section>
-
-<main class="wrap">
-  <section class="panel on" id="tab-overview">
-    <div class="grid2">
-      <article class="card wide">
-        <h2>Participants by layer</h2>
-        <p class="sub">Persons who started a mobility in the academic year. Shaded: LLP Erasmus (until 2013/14) and the Erasmus+ 2021–2027 period; hatched: 2024/25 is still incomplete in the source.</p>
-        <div id="ch-totals" class="chart"></div>
-        <details><summary>Table</summary><div id="tb-totals" class="tablewrap"></div></details>
-      </article>
-      <article class="card">
-        <h2>Short and long stays</h2>
-        <p class="sub">Share of student study mobility shorter than 60 days (blended intensive programmes and short doctoral stays since 2021).</p>
-        <div id="ch-short" class="chart small"></div>
-      </article>
-      <article class="card">
-        <h2>Network structure</h2>
-        <p class="sub">Institution-to-institution network of the selected layer (intra-European, resolved HEIs only).</p>
-        <div id="ch-metric-sel"><select id="f-metric">
-          <option value="gini_in_strength">Concentration of incoming flows (Gini)</option>
-          <option value="weighted_reciprocity">Weighted reciprocity</option>
-          <option value="modularity">Modularity (Louvain)</option>
-          <option value="mean_distance_km">Mean distance (km)</option>
-          <option value="mean_out_degree">Mean number of partners</option>
-          <option value="clustering_global">Global clustering</option>
-        </select></div>
-        <div id="ch-metric" class="chart small"></div>
-      </article>
-    </div>
-  </section>
-
-  <section class="panel" id="tab-map">
-    <article class="card wide">
-      <h2>Where they go</h2>
-      <p class="sub">Backbone of the institution network (disparity filter) for the selected year and layer. Circle size: incoming participants. Click an institution to open its profile.</p>
-      <div id="map" class="map"></div>
-      <div id="map-legend" class="legend"></div>
-    </article>
-  </section>
-
-  <section class="panel" id="tab-countries">
-    <div class="grid2">
-      <article class="card wide">
-        <h2>Country-to-country flows</h2>
-        <p class="sub">Participants from sending (rows) to receiving (columns) countries — the 24 largest countries of the selected year and layer. Darker cells: more participants.</p>
-        <div id="ch-matrix" class="chart"></div>
-      </article>
-      <article class="card wide">
-        <h2>Country profile <select id="f-country"></select></h2>
-        <p class="sub">Outgoing and incoming participants of the selected layer over time.</p>
-        <div id="ch-country" class="chart small"></div>
-      </article>
-    </div>
-  </section>
-
-  <section class="panel" id="tab-institutions">
-    <article class="card wide">
-      <h2>Institution profile</h2>
-      <div class="search"><input id="q" type="search" placeholder="Search an institution (e.g. Pannon, Bologna, Leuven)…" autocomplete="off"><ul id="q-res"></ul></div>
-      <div id="hei-head"></div>
-      <div class="grid2">
-        <div><h3>Outgoing and incoming participants</h3><div id="ch-hei" class="chart small"></div></div>
-        <div><h3>Main partners in the last three complete years</h3><div id="tb-partners" class="tablewrap"></div></div>
-      </div>
-    </article>
-  </section>
-
-  <section class="panel" id="tab-changes">
-    <div class="grid2">
-      <article class="card">
-        <h2>COVID-19: shock and rewiring</h2>
-        <p class="sub">Year-to-year overlap of the institution pairs that exchanged students (Jaccard index). The 2020/21 break is twice as deep as the programme change of 2014.</p>
-        <div id="ch-persist" class="chart small"></div>
-        <div id="tx-covid" class="facts"></div>
-      </article>
-      <article class="card">
-        <h2>Programme boundaries</h2>
-        <p class="sub">Share of intra-European student mobility received by selected countries. The United Kingdom left the programme after the 2020 call; Ireland and the Netherlands absorbed part of the demand.</p>
-        <div id="ch-dest" class="chart small"></div>
-      </article>
-      <article class="card">
-        <h2>European Universities alliances</h2>
-        <p class="sub">Event study (PPML with pair and origin/destination-year effects): flow between two members of the same alliance relative to the year before joining.</p>
-        <div id="ch-alli" class="chart small"></div>
-        <div id="tx-alli" class="facts"></div>
-      </article>
-      <article class="card">
-        <h2>Hungarian KEKVA universities</h2>
-        <p class="sub">Council Implementing Decision (EU) 2022/2506 stopped new Erasmus+ grants to 21 universities maintained by public interest trusts. Estimates compare them with other Hungarian and Central-Eastern European HEIs (mobility starting June–December, 2022/23 = 0). The national Pannónia programme, launched in 2024, is not part of these data; the measure was repealed in October 2026.</p>
-        <div id="ch-kekva" class="chart small"></div>
-      </article>
-    </div>
-  </section>
-
-  <section class="panel" id="tab-data">
-    <div class="grid2">
-      <article class="card">
-        <h2>Linkage coverage</h2>
-        <p class="sub">Since 2021 the source records often give institutions by short names or leave the name empty. Share of participants whose sending institution is resolved, by year.</p>
-        <div id="ch-cov" class="chart small"></div>
-      </article>
-      <article class="card">
-        <h2>Agreement with ETER/EHESO</h2>
-        <p class="sub">Institution-year counts compared with the Erasmus figures of the European Tertiary Education Register.</p>
-        <div id="tb-val" class="tablewrap"></div>
-      </article>
-      <article class="card wide prose">
-        <h2>How the network was built</h2>
-        <ol>
-          <li><b>Harmonisation.</b> The 2020 release (LLP Erasmus, 2008/09–2013/14, with Erasmus codes) and the Erasmus+ Key Action 1 raw files of DG EAC (2014–2024) are mapped to four layers — student mobility for studies (SMS) and traineeships (SMT), staff teaching (STA) and training (STT) — to academic years, ISCED fields and the intra-European/international dimension.</li>
-          <li><b>Lexical linkage.</b> Erasmus+ records carry only names and cities. They are matched to a register of 8,072 Erasmus codes (ECHE 2021–2027, the 2020 release, ETER/EHESO, ROR) by exact names, acronyms and fuzzy agreement of distinctive name tokens together with the city.</li>
-          <li><b>Structural linkage.</b> New short names are resolved by comparing partner profiles: an institution keeps its partners when its name changes. A hold-out test gives 96% precision.</li>
-          <li><b>Validation.</b> Institution-year counts agree with ETER/EHESO (Spearman ≈ 0.9) and annual totals with DG EAC reports.</li>
-        </ol>
-        <p>Data: <a href="https://doi.org/10.17632/vnxdvh6998.4">Mendeley Data, version 4 (doi:10.17632/vnxdvh6998.4)</a>. Code and documentation: <a href="https://github.com/ComplexSystemsIntelligence/erasmus-network">github.com/ComplexSystemsIntelligence/erasmus-network</a>. Previous release: Gadár, Kosztyán, Telcs &amp; Abonyi, <i>Scientific Data</i> 7, 41 (2020), <a href="https://doi.org/10.1038/s41597-020-0382-1">doi:10.1038/s41597-020-0382-1</a>.</p>
-        <p class="small">Sources: DG EAC Erasmus+ mobility data (CC BY 4.0 reuse notice) · ETER/EHESO microdata · ROR (CC0) · Erasmus Charter list · Overture Maps places · Natural Earth borders.</p>
-      </article>
-    </div>
-  </section>
-</main>
-<footer class="wrap"><span>Erasmus mobility network v4 · HUN-REN–PE Complex Systems Research Group, University of Pannonia</span></footer>
-<div id="tip" class="tip" role="tooltip"></div>
 <script src="vendor/d3.min.js"></script>
 <script src="vendor/topojson-client.min.js"></script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="mark" href="#network" aria-label="Erasmus institution network, home">Erasmus institution network<span>2008–2024</span></a>
+    <nav class="tabs" aria-label="Views">
+      <button data-tab="network" class="on">Network</button>
+      <button data-tab="regions">Regions</button>
+      <button data-tab="layers">Layers</button>
+      <button data-tab="institutions">Institutions</button>
+      <button data-tab="countries">Countries</button>
+      <button data-tab="changes">Changes</button>
+      <button data-tab="data">Data</button>
+    </nav>
+  </div>
+</header>
+
+<div class="controls" id="controls">
+  <div class="wrap controls-in">
+    <div class="years" role="group" aria-label="Academic year">
+      <button class="play" id="play" aria-label="Play the years">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg>
+      </button>
+      <div class="track" id="track"></div>
+      <output id="year-out" class="year-out"></output>
+    </div>
+    <div class="layers-ctl" role="radiogroup" aria-label="Layer" id="layer-ctl"></div>
+  </div>
+</div>
+
+<main>
+<!-- ======================================================== network -->
+<section class="panel on" id="tab-network" aria-labelledby="h-network">
+  <div class="wrap hero">
+    <div class="hero-text">
+      <h1 id="h-network">Who exchanges with whom in European higher&nbsp;education</h1>
+      <p class="lede">Seventeen academic years of Erasmus mobility, linked to the sending and the receiving institution. Each line on the map is a channel that carries far more students or staff than the size of the two institutions would suggest.</p>
+      <dl class="facts" id="facts"></dl>
+      <p class="note" id="year-note"></p>
+    </div>
+    <figure class="hero-map">
+      <div id="map" class="map" role="img" aria-label="Map of the strongest institutional channels"></div>
+      <figcaption id="map-cap" class="cap"></figcaption>
+    </figure>
+  </div>
+
+  <div class="wrap block">
+    <h2>Participants in the four layers</h2>
+    <p class="sub">Students and staff are counted separately; shaded years are the Lifelong Learning Programme and the 2021–2027 programme, and the hatched year contains only mobility that started between June and December 2024.</p>
+    <div class="multiples" id="multiples"></div>
+  </div>
+
+  <div class="wrap block">
+    <h2>What these records describe that other open data do not</h2>
+    <p class="sub">Open data on Erasmus mobility, by the level at which they describe it. Sources are listed in the Data view.</p>
+    <div class="table-scroll" id="compare"></div>
+  </div>
+</section>
+
+<!-- ======================================================== regions -->
+<section class="panel" id="tab-regions" aria-labelledby="h-regions">
+  <div class="wrap block first">
+    <h2 id="h-regions">Regions</h2>
+    <p class="sub">Every organisation in the records is placed in a NUTS 2 region (2021 classification), so regional totals include institutions as well as organisations that could not be linked to a register.</p>
+    <div class="seg" role="radiogroup" aria-label="Regional measure" id="reg-metric">
+      <button data-m="in" class="on">Arriving</button>
+      <button data-m="out">Leaving</button>
+      <button data-m="bal">Balance</button>
+      <button data-m="conc">Concentration</button>
+    </div>
+    <div class="reg-grid">
+      <figure class="reg-map-fig">
+        <div id="reg-map" class="map tall" role="img" aria-label="Map of NUTS 2 regions"></div>
+        <div id="reg-legend" class="legend"></div>
+        <figcaption class="cap">Region boundaries © EuroGeographics. Click a region to see its partners and institutions.</figcaption>
+      </figure>
+      <aside class="reg-side" id="reg-side" aria-live="polite"></aside>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================== layers -->
+<section class="panel" id="tab-layers" aria-labelledby="h-layers">
+  <div class="wrap block first">
+    <h2 id="h-layers">Why keep the layers together</h2>
+    <p class="sub">Student and staff mobility run between the same institutions but not always over the same links. Looking at the layers together shows how one prepares the other.</p>
+    <div class="grid2">
+      <article class="card-flat">
+        <h3>A staff visit often comes before students</h3>
+        <p id="tx-lead" class="small-prose"></p>
+        <div id="ch-lead"></div>
+      </article>
+      <article class="card-flat">
+        <h3>Student links with a staff link last longer</h3>
+        <p id="tx-persist" class="small-prose"></p>
+        <div id="ch-persist2"></div>
+      </article>
+      <article class="card-flat">
+        <h3>How much the layers overlap</h3>
+        <p class="small-prose">Share of institution pairs active in both layers among pairs active in either (Jaccard index).</p>
+        <div id="ch-overlap"></div>
+      </article>
+      <article class="card-flat">
+        <h3>How evenly institutions spread over the layers</h3>
+        <p class="small-prose" id="tx-part"></p>
+        <div id="ch-part"></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================== institutions -->
+<section class="panel" id="tab-institutions" aria-labelledby="h-inst">
+  <div class="wrap block first">
+    <h2 id="h-inst">Institutions</h2>
+    <div class="search">
+      <label for="q" class="visually-hidden">Find an institution</label>
+      <input id="q" type="search" placeholder="Find an institution by name, city or Erasmus code" autocomplete="off">
+      <ul id="q-res" class="results" role="listbox"></ul>
+    </div>
+    <div id="hei-head" class="hei-head"></div>
+    <div class="grid2">
+      <article class="card-flat"><h3>Students and staff over the years</h3><p class="key" id="hei-key"></p><div id="hei-mult" class="multiples small"></div></article>
+      <article class="card-flat"><h3>Main partners, last three complete years</h3><div id="tb-partners" class="table-scroll"></div></article>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================== countries -->
+<section class="panel" id="tab-countries" aria-labelledby="h-countries">
+  <div class="wrap block first">
+    <h2 id="h-countries">Countries</h2>
+    <p class="sub">Participants between the 24 most active countries in the selected year and layer. Rows send, columns receive.</p>
+    <div class="grid2 wide-left">
+      <div id="ch-matrix"></div>
+      <article class="card-flat">
+        <h3>One country over time</h3>
+        <label class="inline">Country <select id="f-country"></select></label>
+        <div id="ch-country"></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================== changes -->
+<section class="panel" id="tab-changes" aria-labelledby="h-changes">
+  <div class="wrap block first">
+    <h2 id="h-changes">Documented events in the records</h2>
+    <p class="sub">Four events with known timing, as they appear in the institution network. The estimates illustrate what the data can show; they are not complete causal analyses.</p>
+    <div class="grid2">
+      <article class="card-flat"><h3>COVID-19: pairs that stayed active from one year to the next</h3><p id="tx-covid" class="small-prose"></p><div id="ch-persist"></div></article>
+      <article class="card-flat"><h3>The UK exit: share of incoming students</h3><div id="ch-dest"></div></article>
+      <article class="card-flat"><h3>Joining the same European Universities alliance</h3><p id="tx-alli" class="small-prose"></p><div id="ch-alli"></div></article>
+      <article class="card-flat"><h3>The 21 Hungarian KEKVA universities</h3><p class="small-prose">Change against other Hungarian and Central and Eastern European institutions, mobility starting June–December, relative to 2022/23. The national Pannónia programme, which replaced part of this mobility, is not in the records.</p><div id="ch-kekva"></div></article>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================== data -->
+<section class="panel" id="tab-data" aria-labelledby="h-data">
+  <div class="wrap block first prose-col">
+    <h2 id="h-data">Data and method</h2>
+    <p>The release harmonises the Erasmus records of the Lifelong Learning Programme (2008/09–2013/14) and of both Erasmus+ programme periods (2014/15–2024/25). Since 2014 the records name organisations only as free text; these names were linked to Erasmus codes, ETER/EHESO and ROR identifiers by deterministic rules and, where the name alone is not enough, by the set of partners an institution keeps over the years. Every decision is kept in an audit table.</p>
+    <p>Coordinates come from ETER/EHESO and the 2020 release; institutions without them were geocoded from their postal address, and other organisations are placed at the point of their city. NUTS 2021 and 2024 regions are assigned to every located node.</p>
+    <h3>Linkage coverage, sending side</h3>
+    <div id="ch-cov"></div>
+    <h3>Agreement with ETER/EHESO counts</h3>
+    <div id="tb-val" class="table-scroll"></div>
+    <h3>Get the data</h3>
+    <ul class="links">
+      <li>Release archive with code book: <a id="doi-link" href="https://zenodo.org">Zenodo</a></li>
+      <li>Code, workflows and this dashboard: <a href="https://github.com/ComplexSystemsIntelligence/erasmus-network">github.com/ComplexSystemsIntelligence/erasmus-network</a></li>
+      <li>Regions and layers, worked examples: <a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/erasmus-network/blob/main/demo/erasmus_regional_multilayer_demo.ipynb">demo notebook in Google Colab</a></li>
+      <li>Previous release (2008/09–2013/14): <a href="https://doi.org/10.17632/vnxdvh6998.3">Mendeley Data</a></li>
+    </ul>
+    <h3>How to cite</h3>
+    <p class="small-prose">Gadár, L. &amp; Abonyi, J. A linked multilayer network of Erasmus mobility between European higher education institutions, 2008–2024. Zenodo (2026).</p>
+    <h3>Sources</h3>
+    <p class="small-prose">Erasmus+ Key Action 1 raw data, DG EAC (2014–2024); ECHE holders 2021–2027; ETER/EHESO (data source: ETER project, download date 29 November 2026); Research Organization Registry v2.16; Overture Maps places 2026-11-18.0; GeoNames; OpenStreetMap/Nominatim; NUTS boundaries © EuroGeographics (GISCO).</p>
+  </div>
+</section>
+</main>
+
+<footer class="band">
+  <div class="wrap band-in">
+    <p><strong>Erasmus institution network</strong>, release 4.0.0. Data CC BY 4.0, code MIT.</p>
+    <p>HUN-REN–PE Complex Systems Research Group, University of Pannonia · <a href="https://www.abonyilab.com">abonyilab.com</a></p>
+  </div>
+</footer>
+<div id="tip" class="tip" role="tooltip"></div>
 <script src="app.js"></script>
 </body>
 </html>

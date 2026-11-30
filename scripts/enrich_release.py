@@ -180,6 +180,9 @@ def apply_geo(nodes: pd.DataFrame, geo: Path) -> tuple[pd.DataFrame, dict]:
     stats["inst_coords_far_from_city"] = int((n.coord_check == "far_from_city").sum())
     stats["nodes_with_nuts3_2021"] = int(n["nuts3_2021"].notna().sum())
     stats["coord_precision_counts"] = n.coord_precision.value_counts().to_dict()
+    # a point in another country's region (border, microstate, wrong coordinate) gives no NUTS code
+    n.loc[bad, [f"nuts{l}_{y}" for l in (2, 3) for y in (2021, 2024)] + ["nuts1_2021", "nuts_basis"]] = None
+    stats["nodes_with_nuts2_2021"] = int(n["nuts2_2021"].notna().sum())
 
     # points of interest are meaningful only around institution-level coordinates
     poi = [c for c in n.columns if c.startswith("poi_")]
@@ -214,7 +217,11 @@ def main(rel: Path, geo: Path | None = None, pois: Path | None = None) -> None:
             keep = nodes.coord_precision.isin(["institution", "address"])
             nodes = nodes.drop(columns=[c for c in nodes.columns if c.startswith("poi_")])
             nodes = nodes.merge(p, left_on="node_id", right_index=True, how="left")
-            nodes.loc[~keep, [c for c in nodes.columns if c.startswith("poi_")]] = np.nan
+            pc = [c for c in nodes.columns if c.startswith("poi_")]
+            nodes.loc[~keep, pc] = np.nan
+            # every institution- or address-level point was counted; no place in any group means zero
+            nodes.loc[keep & nodes.node_id.str.startswith(("EC:", "ROR:")), pc] = \
+                nodes.loc[keep & nodes.node_id.str.startswith(("EC:", "ROR:")), pc].fillna(0)
 
     hi, fld, cy = records_pass(rel)
     edges = edges.merge(hi, on=KEYS, how="left")
@@ -236,6 +243,14 @@ def main(rel: Path, geo: Path | None = None, pois: Path | None = None) -> None:
     stats["edges_field_rows"] = int(len(fld))
     stats["country_year_rows"] = int(len(cy))
     stats["nodes_with_poi"] = int(nodes["poi_food_250m"].notna().sum()) if "poi_food_250m" in nodes else 0
+    if "nuts2_2021" in nodes:
+        # share of participant ends (sending + receiving) at located nodes and at nodes with a NUTS 2 code
+        w = nodes.set_index("node_id")
+        ends = pd.concat([edges[["s_node", "participants"]].rename(columns={"s_node": "n"}),
+                          edges[["r_node", "participants"]].rename(columns={"r_node": "n"})])
+        tot = ends.participants.sum()
+        stats["participant_ends_located"] = float(ends.loc[ends.n.map(w.lat).notna(), "participants"].sum() / tot)
+        stats["participant_ends_nuts2_2021"] = float(ends.loc[ends.n.map(w.nuts2_2021).notna(), "participants"].sum() / tot)
     import json
     (rel / "enrichment_summary.json").write_text(json.dumps(stats, indent=1, default=str))
     print(stats)

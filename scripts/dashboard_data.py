@@ -64,7 +64,7 @@ for (y, l, dm), g in E.groupby(["academic_year", "layer", "dimension"]):
     k[dm] = {"participants": int(g.participants.sum()), "senders": int(g.loc[isheі(g.s_node)].s_node.nunique()),
              "receivers": int(g.loc[isheі(g.r_node)].r_node.nunique()), "hei_edges": int(len(h)),
              "female": int(g.female.sum()), "short": int(g.short_term.sum())}
-dump({"years": YEARS, "layers": LAYERS, "release": summ,
+dump({"years": YEARS, "layers": LAYERS, "release": summ, "doi": summ.get("doi"),
       "totals": {l: [int(tot.loc[y, l]) if y in tot.index else 0 for y in YEARS] for l in LAYERS},
       "international_share": [float(tot.loc[y, "international_share"]) for y in YEARS],
       "sms_short_share": [float(tot.loc[y, "sms_short_term_share"]) for y in YEARS],
@@ -78,8 +78,10 @@ dump({"years": YEARS, "layers": LAYERS, "release": summ,
 h = nodes[nodes.node_type.str.startswith("HEI")].copy()
 h["tot"] = h.out_participants + h.in_participants
 h = h[h.tot > 0]
+NUTS2 = "nuts2_2021" if "nuts2_2021" in nodes.columns else "nuts2"
+h["nuts2_2021"] = h[NUTS2]
 idx = h[["node_id", "name", "name_en", "country", "city", "lat", "lon", "eter_id", "ror_id", "erasmus_code",
-         "alliance", "kekva", "tot"]].copy()
+         "alliance", "kekva", "tot", "nuts2_2021"]].copy()
 idx["lat"] = idx.lat.round(4)
 idx["lon"] = idx.lon.round(4)
 dump(idx.replace({np.nan: None}).values.tolist(), "heis.json")
@@ -135,7 +137,7 @@ for cc, g in h.groupby("country"):
         prof[k] = {"s": ser, "p": top,
                    "poi": {c.replace("poi_", ""): (None if pd.isna(r[c]) else int(r[c])) for c in g.columns if c.startswith("poi_")},
                    "a": {"eter": r.eter_id, "ror": r.ror_id, "code": r.erasmus_code, "pic": r.pic, "oid": r.oid,
-                         "nuts3": r.nuts3, "web": r.website, "alliance": r.alliance, "kekva": bool(r.kekva),
+                         "nuts3": r.get("nuts3_2021", r.get("nuts3")), "nuts2": r.get("nuts2_2021"), "prec": r.get("coord_precision"), "web": r.website, "alliance": r.alliance, "kekva": bool(r.kekva),
                          "eche": None if pd.isna(r.in_eche_2021_2027) else bool(r.in_eche_2021_2027)}}
     dump(prof, f"hei/{cc}.json")
 
@@ -156,4 +158,51 @@ foc = {"covid": json.loads((rel / "analysis" / "covid.json").read_text()),
        "kekva": json.loads((rel / "analysis" / "kekva_event.json").read_text()),
        "kekva_raw": json.loads((rel / "analysis" / "kekva_raw_jun_dec.json").read_text())}
 dump(foc, "focus.json")
+# ---------------------------------------------------------------- regions (NUTS 2, version 2021)
+# every node with a NUTS code counts, including organisations placed at their city point
+reg = nodes.set_index("node_id")[NUTS2].dropna()
+Er = E[["academic_year", "layer", "s_node", "r_node", "participants"]].copy()
+Er["s_reg"] = Er.s_node.map(reg)
+Er["r_reg"] = Er.r_node.map(reg)
+regions = {}
+for (y, l), g in Er.groupby(["academic_year", "layer"]):
+    i = g.dropna(subset=["r_reg"]).groupby("r_reg").participants.sum()
+    o = g.dropna(subset=["s_reg"]).groupby("s_reg").participants.sum()
+    gi = g[g.r_node.str.startswith(("EC:", "ROR:"))].dropna(subset=["r_reg"])
+    byi = gi.groupby(["r_reg", "r_node"]).participants.sum()
+    act = pd.concat([gi[["r_reg", "r_node"]].rename(columns={"r_reg": "reg", "r_node": "n"}),
+                     g[g.s_node.str.startswith(("EC:", "ROR:"))].dropna(subset=["s_reg"])[["s_reg", "s_node"]]
+                     .rename(columns={"s_reg": "reg", "s_node": "n"})]).drop_duplicates().groupby("reg").size()
+    top = byi.groupby(level=0).max()
+    allr = sorted(set(i.index) | set(o.index))
+    regions.setdefault(y, {})[l] = {r: [int(i.get(r, 0)), int(o.get(r, 0)), int(act.get(r, 0)),
+                                        (round(float(top.get(r, 0) / i.get(r, 1)), 3) if i.get(r, 0) > 0 else None)]
+                                    for r in allr}
+dump({"years": YEARS, "version": "NUTS 2021", "data": regions}, "regions.json")
+(out / "regpairs").mkdir(exist_ok=True)
+pp = Er.dropna(subset=["s_reg", "r_reg"])
+pp = pp[pp.s_reg != pp.r_reg].groupby(["academic_year", "layer", "s_reg", "r_reg"]).participants.sum().reset_index()
+for y, gy in pp.groupby("academic_year"):
+    res = {}
+    for l, g in gy.groupby("layer"):
+        d = {}
+        for r, go in g.sort_values("participants", ascending=False).groupby("s_reg"):
+            d.setdefault(r, {"o": [], "i": []})["o"] = go[["r_reg", "participants"]].head(8).values.tolist()
+        for r, gi in g.sort_values("participants", ascending=False).groupby("r_reg"):
+            d.setdefault(r, {"o": [], "i": []})["i"] = gi[["s_reg", "participants"]].head(8).values.tolist()
+        res[l] = d
+    dump(res, f"regpairs/{y.replace('/', '-')}.json")
+
+# ---------------------------------------------------------------- multilayer indicators
+A = rel / "analysis"
+if (A / "multilayer_staff_lead.csv").exists():
+    part = pd.read_csv(A / "multilayer_participation.csv")
+    part = part[(part.strength >= 20) & part.node.isin(set(idx.node_id))]
+    dump({"lead": pd.read_csv(A / "multilayer_staff_lead.csv").to_dict(orient="records"),
+          "persistence": pd.read_csv(A / "multilayer_persistence.csv").to_dict(orient="records"),
+          "overlap": pd.read_csv(A / "multilayer_overlap.csv").to_dict(orient="records"),
+          "years": sorted(part.academic_year.unique()),
+          "participation": {y: g[["node", "strength", "participation"]].round({"participation": 3}).values.tolist()
+                            for y, g in part.groupby("academic_year")}}, "multilayer.json")
+
 print("dashboard data written:", sorted(p.name for p in out.iterdir()))

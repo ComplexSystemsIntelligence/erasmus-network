@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use these data, please cite them as below."
 title: "A linked multilayer network of Erasmus mobility between European higher education institutions, 2008-2024"
-doi: 10.17632/vnxdvh6998.4
+doi: 10.5281/zenodo.XXXXXXX
 version: 4.0.0
 date-released: 2026-11-30
 license: CC-BY-4.0
@@ -9,10 +9,6 @@ repository-code: "https://github.com/ComplexSystemsIntelligence/erasmus-network"
 authors:
   - family-names: Gadár
     given-names: László
-  - family-names: Kosztyán
-    given-names: Zsolt T.
-  - family-names: Telcs
-    given-names: András
   - family-names: Abonyi
     given-names: János
     email: janos@abonyilab.com
