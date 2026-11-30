@@ -41,7 +41,7 @@ jobs:
         working-directory: databranch
         run: |
           # third-party source files are not redistributed: only their provenance is kept
-          git add source/manifest.json source/profile.json source/acquire.log
+          git add source/manifest.json source/acquire.log
           [ -f source/ror_release.txt ] && git add source/ror_release.txt
           git commit -m "Source provenance refresh ($(date -u +%Y-%m-%d)) steps: ${{ github.event.inputs.steps }}" || echo "nothing to commit"
           git push origin data
