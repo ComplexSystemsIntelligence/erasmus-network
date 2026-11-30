@@ -5,11 +5,4 @@ __pycache__/
 .ipynb_checkpoints/
 dashboard/node_modules/
 work/
-manuscript/*.aux
-manuscript/*.log
-manuscript/*.out
-manuscript/*.bbl
-manuscript/*.blg
-manuscript/*.fls
-manuscript/*.fdb_latexmk
-manuscript/*.synctex.gz
+manuscript/

@@ -1,6 +1,6 @@
-# The Erasmus mobility network of European higher education institutions, 2008–2024
+# A linked multilayer network of Erasmus mobility between European higher education institutions, 2008–2024
 
-**A linked, multilayer and longitudinal dataset — release 4.0.0**
+**Release 4.0.0** · data: [Mendeley Data, version 4](https://doi.org/10.17632/vnxdvh6998.4) · code: this repository
 
 Students and staff exchanged between European higher education institutions (HEIs) from the
 academic year 2008/09 to 2024/25: the LLP Erasmus programme and both Erasmus+ programme periods
@@ -39,7 +39,10 @@ mobility network.* Scientific Data 7, 41 (2020), <https://doi.org/10.1038/s41597
 
 ## Files of the release
 
-The release files are on the [`data` branch](../../tree/data/release/v4.0.0) (Parquet; node table also as CSV).
+The archived release is version 4 of the Mendeley Data record of the 2020 dataset: <https://doi.org/10.17632/vnxdvh6998.4>
+(the 2020 release remains version 3, <https://doi.org/10.17632/vnxdvh6998.3>). The deposit contains the release as one archive,
+a snapshot of this code, the code book and the schema. A working copy of the same files is on the
+[`data` branch](../../tree/data/release/v4.0.0) (Parquet; node table also as CSV).
 
 | file | content |
 |---|---|
@@ -76,8 +79,13 @@ g = ig.Graph.TupleList(e[["s_node", "r_node", "participants"]].itertuples(index=
 
 ## Reproducing the release
 
+Third-party source files are not redistributed in this repository: `scripts/acquire.py` downloads them from the
+providers, and the `source/` folder of the `data` branch keeps only their provenance (URLs, sizes, SHA-256 checksums
+and retrieval dates in `manifest.json`), the HEI coordinates used for the POI step and the Overture POI counts.
+ETER/EHESO data are used under the ETER terms of use.
+
 ```bash
-# 1. sources (runs on GitHub Actions: workflows "acquire-source-data" and "overture-pois")
+# 1. sources (also available as the GitHub Actions workflows "acquire-source-data" and "overture-pois")
 python scripts/acquire.py            # Erasmus+ raw data, 2020 release, ETER/EHESO, ROR, ECHE, alliances
 python scripts/pois.py               # Overture Maps places around HEIs
 # 2. build
@@ -85,8 +93,8 @@ python scripts/build_release.py <source_dir> work <release_dir>
 python scripts/analyses.py <release_dir>
 python scripts/holdout.py work <release_dir>
 python scripts/datapackage.py <release_dir>
-# 3. paper figures and dashboard data
-python scripts/figures.py <release_dir> work manuscript/figures <natural_earth_geojson>
+# 3. data figures and dashboard data
+python scripts/figures.py <release_dir> work <figure_dir> <natural_earth_geojson>
 python scripts/dashboard_data.py <release_dir> docs
 ```
 
@@ -96,9 +104,8 @@ The Python package `erasmusnet` (`src/erasmusnet`) contains the harmonisation (`
 
 ## How to cite
 
-Gadár, L., Kosztyán, Z. T., Telcs, A. & Abonyi, J. *The Erasmus mobility network of European higher education
-institutions, 2008–2024: a linked, multilayer and longitudinal dataset* (release 4.0.0, 2026).
-The data descriptor manuscript is in [`manuscript/`](manuscript/).
+Gadár, L., Kosztyán, Z. T., Telcs, A. & Abonyi, J. *A linked multilayer network of Erasmus mobility between European
+higher education institutions, 2008–2024.* Mendeley Data, version 4 (2026), <https://doi.org/10.17632/vnxdvh6998.4>.
 
 ## Licence
 

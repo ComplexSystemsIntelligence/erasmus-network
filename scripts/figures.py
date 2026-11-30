@@ -104,7 +104,7 @@ plt.close(f)
 # ------------------------------------------------------------------ Fig 4: ETER validation
 f, axs = plt.subplots(1, 2, figsize=(7.0, 3.0))
 val = pd.read_csv(rel / "validation_eter.csv")
-for ax, oc, title in zip(axs, ("in_SMS", "out_SMS"), ("Incoming students (studies)", "Outgoing students (studies)")):
+for ax, oc, title in zip(axs, ("in_SMS", "out_SMS"), (r"$\bf{a}$  Incoming students (studies)", r"$\bf{b}$  Outgoing students (studies)")):
     m = pd.read_parquet(work / f"eter_pairs_{oc}.parquet")
     hb = ax.hexbin(np.log10(m.eter_v + 1), np.log10(m.ours + 1), gridsize=45, mincnt=1, cmap="Blues", bins="log",
                    linewidths=0)
@@ -132,7 +132,7 @@ E["academic_year"] = E.academic_year.astype(str)
 nodes = pd.read_parquet(rel / "nodes.parquet").set_index("node_id")
 gj = json.loads(Path(ne).read_text())
 f, axs = plt.subplots(1, 2, figsize=(7.2, 3.6))
-for ax, yy in zip(axs, ("2013/14", "2023/24")):
+for ax, yy, lab in zip(axs, ("2013/14", "2023/24"), ("a", "b")):
     for ft in gj["features"]:
         geom = ft["geometry"]
         polys = geom["coordinates"] if geom["type"] == "MultiPolygon" else [geom["coordinates"]]
@@ -160,7 +160,7 @@ for ax, yy in zip(axs, ("2013/14", "2023/24")):
     ax.grid(False)
     for s in ax.spines.values():
         s.set_visible(False)
-    ax.set_title(f"{yy}: {len(b):,} backbone edges of {len(g):,}", fontsize=8, loc="left")
+    ax.set_title(rf"$\bf{{{lab}}}$  {yy}: {len(b):,} backbone edges of {len(g):,}", fontsize=8, loc="left")
 f.tight_layout()
 f.savefig(fig / "fig_backbone_map.pdf", dpi=300)
 plt.close(f)
@@ -178,7 +178,7 @@ ax.bar(xx, pc.jaccard, color=["#ec4647" if y in ("2020/21", "2021/22") else ("#f
                               for y in pc.y2], width=0.75)
 ax.set_xticks(xx, [y[2:] for y in pc.y2], rotation=90, fontsize=6.5)
 ax.set_ylabel("Jaccard index of edge sets")
-ax.set_title("a  Year-to-year persistence of HEI pairs (SMS)", fontsize=8, loc="left")
+ax.set_title(r"$\bf{a}$  Year-to-year persistence of HEI pairs (SMS)", fontsize=8, loc="left")
 ax = axs[0, 1]
 for cc, c, dy in (("UK", "#2a6db0", 0.0), ("IE", "#00b894", -0.35), ("NL", "#f47230", 0.0), ("MT", "#f2a600", 0.0)):
     ax.plot(np.arange(len(dest)), dest[cc] * 100, color=c, lw=2, marker="o", ms=3, label=cc)
@@ -186,7 +186,7 @@ for cc, c, dy in (("UK", "#2a6db0", 0.0), ("IE", "#00b894", -0.35), ("NL", "#f47
     ax.text(len(last) - 1 + 0.4, last.iloc[-1] * 100 + dy if len(last) else 0, cc, fontsize=7, va="center")
 ax.set_xticks(np.arange(len(dest)), [y[2:] for y in dest.index], rotation=90, fontsize=6.5)
 ax.set_ylabel("share of intra-European SMS (%)")
-ax.set_title("b  Destination shares around the UK exit", fontsize=8, loc="left")
+ax.set_title(r"$\bf{b}$  Destination shares around the UK exit", fontsize=8, loc="left")
 ax = axs[1, 0]
 for layer, c, off in (("SMS", "#2a6db0", -0.1), ("STA", "#00b894", 0.1)):
     ev = al[layer]["event"]
@@ -206,7 +206,7 @@ ax.set_xlabel("years relative to joining the same alliance")
 ax.set_ylabel("change in pair flow (PPML)")
 ax.yaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(1.0))
 ax.legend(fontsize=7, loc="upper left")
-ax.set_title("c  European Universities alliances (event study)", fontsize=8, loc="left")
+ax.set_title(r"$\bf{c}$  European Universities alliances (event study)", fontsize=8, loc="left")
 ax = axs[1, 1]
 for key, c, lab, off in (("SMS_out", "#2a6db0", "outgoing students", -0.15), ("STA_out", "#00b894", "outgoing teaching staff", 0),
                          ("SMS_in", "#f47230", "incoming students", 0.15)):
@@ -224,7 +224,7 @@ ax.set_xticks(range(2014, 2025), [f"{str(y)[2:]}/{str(y + 1)[2:]}" for y in rang
 ax.yaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(1.0))
 ax.set_ylabel("KEKVA vs. comparison HEIs")
 ax.legend(fontsize=6.5, loc="lower left")
-ax.set_title("d  Hungarian KEKVA universities (June–Dec. starts)", fontsize=8, loc="left")
+ax.set_title(r"$\bf{d}$  Hungarian KEKVA universities (June–Dec. starts)", fontsize=8, loc="left")
 f.tight_layout()
 f.savefig(fig / "fig_change.pdf")
 plt.close(f)
