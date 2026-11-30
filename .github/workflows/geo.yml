@@ -1,0 +1,32 @@
+name: geo-enrichment
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  geo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pandas pyarrow requests shapely
+      - name: Data branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin data
+          git worktree add databranch -B data origin/data
+      - name: Gazetteer, address geocoding and NUTS codes
+        run: python scripts/geo_enrich.py databranch/geo/geo_input.csv databranch/geo/out
+      - name: Commit derived geographic codes
+        working-directory: databranch
+        run: |
+          git add geo/out
+          git commit -m "Derived geographic codes (GeoNames, Nominatim, GISCO NUTS)" || echo "nothing to commit"
+          git push origin data
