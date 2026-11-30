@@ -3,13 +3,18 @@
 usage: python scripts/geo_enrich.py <geo_input.csv> <out_dir>
 
 * kind=city  -> GeoNames (cities500) point for each (country, city) string: exact match of the normalised
-               name, ASCII name or an alternate name within the country; ties broken by population.
+               name, ASCII name or an alternate name within the country; ties broken by population. Then, in
+               this order: variants of the string (parts, 'St' -> 'Saint'/'Sankt'); the overseas territories and
+               dependencies that the source records under the European country (e.g. FR -> GP, MQ, RE); names
+               whose non-ASCII letters were dropped in the source ('MNCHEN' for 'Muenchen'), matched against
+               gazetteer names with their non-ASCII letters removed.
 * kind=inst  -> Nominatim point from the ECHE postal address (structured query; then postcode + city;
                then name + city), at most one request per second as required by the usage policy.
 * every point (existing coordinates, gazetteer points, Nominatim points) -> NUTS 2021 and NUTS 2024
                codes by point-in-polygon on the GISCO 1:1 million boundaries (EPSG:4326).
 
 Outputs: city_geocodes.parquet, inst_geocodes.parquet, nuts_points.parquet, geo_release.json
+An existing inst_geocodes.parquet in <out_dir> is reused (Nominatim is queried only once); pass --renew to query again.
 Only derived codes and coordinates are written; the boundary files are not redistributed.
 """
 from __future__ import annotations
@@ -36,11 +41,20 @@ GEONAMES = "https://download.geonames.org/export/dump/cities500.zip"
 GISCO = "https://gisco-services.ec.europa.eu/distribution/v2/nuts/geojson/NUTS_RG_01M_{y}_4326_LEVL_3.geojson"
 NOMINATIM = "https://nominatim.openstreetmap.org/search"
 EU2ISO = {"EL": "GR", "UK": "GB"}
+# territories that GeoNames lists under their own country code but the Erasmus records under the European country
+TERRITORIES = {"FR": ["GP", "MQ", "GF", "RE", "YT", "PM", "BL", "MF", "NC", "PF", "WF"], "NO": ["SJ"],
+               "DK": ["FO", "GL"], "UK": ["IM", "JE", "GG", "GI"], "NL": ["AW", "CW", "SX", "BQ"]}
 
 
 def ascii_upper(s) -> str:
     s = unicodedata.normalize("NFKD", str(s)).encode("ascii", "ignore").decode()
     return re.sub(r"\s+", " ", re.sub(r"[^A-Za-z ]+", " ", s)).strip().upper()
+
+
+def stripped_upper(s) -> str:
+    """Upper case with every non-ASCII letter removed (not transliterated), as in source strings that lost them."""
+    s = "".join(ch for ch in str(s).upper() if ord(ch) < 128)
+    return re.sub(r"\s+", " ", re.sub(r"[^A-Z ]+", " ", s.replace("'", ""))).strip()
 
 
 def city_variants(city: str) -> list[str]:
@@ -53,6 +67,9 @@ def city_variants(city: str) -> list[str]:
         if sep in s:
             out += [ascii_upper(p) for p in s.split(sep)]
     toks = base.split()
+    if toks and toks[0] in ("ST", "STE"):
+        rest = " ".join(toks[1:])
+        out += [f"SAINT {rest}", f"SAINTE {rest}", f"SANKT {rest}", f"SAN {rest}"]
     if len(toks) > 1:
         out += [toks[0], toks[-1], " ".join(toks[:2])]
     seen, res = set(), []
@@ -73,9 +90,10 @@ def load_geonames() -> dict:
                     dtype={"alternatenames": str, "cc": str}, keep_default_na=False, quoting=3)
     idx: dict = {}
     for r in g.itertuples(index=False):
+        alts = r.alternatenames.split(",")[:60] if r.alternatenames else []
         names = {ascii_upper(r.name), ascii_upper(r.asciiname)}
-        if r.alternatenames:
-            names |= {ascii_upper(a) for a in r.alternatenames.split(",")[:60]}
+        names |= {ascii_upper(a) for a in alts}
+        names |= {ascii_upper(a.replace("'", "").replace("\u2019", "")) for a in [r.name] + alts}
         for n in names:
             if not n:
                 continue
@@ -83,6 +101,12 @@ def load_geonames() -> dict:
             cur = idx.get(k)
             if cur is None or r.pop > cur[3]:
                 idx[k] = (r.geonameid, float(r.lat), float(r.lon), int(r.pop or 0), r.name)
+        for n in {stripped_upper(a) for a in [r.name] + alts}:
+            if len(n) >= 4 and n not in names:
+                k = (r.cc, "~" + n)          # separate key space: used only as the last resort
+                cur = idx.get(k)
+                if cur is None or r.pop > cur[3]:
+                    idx[k] = (r.geonameid, float(r.lat), float(r.lon), int(r.pop or 0), r.name)
     return idx
 
 
@@ -91,11 +115,23 @@ def geocode_cities(cities: pd.DataFrame, idx: dict) -> pd.DataFrame:
     for r in cities.itertuples(index=False):
         cc = EU2ISO.get(r.country, r.country)
         hit, how = None, None
-        for i, v in enumerate(city_variants(r.city)):
+        variants = city_variants(r.city)
+        for i, v in enumerate(variants):
             h = idx.get((cc, v))
             if h is not None:
                 hit, how = h, ("exact" if i == 0 else "variant")
                 break
+        if hit is None:
+            for t in TERRITORIES.get(r.country, []):
+                h = idx.get((t, variants[0])) if variants else None
+                if h is not None:
+                    hit, how = h, f"territory {t}"
+                    break
+        if hit is None:
+            key = stripped_upper(r.city)
+            h = idx.get((cc, "~" + key)) if len(key) >= 4 else None
+            if h is not None:
+                hit, how = h, "letters dropped in source"
         out.append({"id": r.id, "country": r.country, "city": r.city,
                     "geonameid": hit[0] if hit else None, "lat": hit[1] if hit else np.nan,
                     "lon": hit[2] if hit else np.nan, "population": hit[3] if hit else None,
@@ -183,8 +219,14 @@ def main(inp: Path, out: Path) -> None:
     cities = geocode_cities(d[d.kind == "city"][["id", "country", "city"]], idx)
     print("cities matched:", round(cities.lat.notna().mean(), 4), flush=True)
 
-    print("Nominatim ...", flush=True)
-    insts = geocode_insts(d[d.kind == "inst"][["id", "purpose", "country", "city", "street", "postcode", "name"]])
+    prev = out / "inst_geocodes.parquet"
+    if prev.exists() and "--renew" not in sys.argv:
+        print("Nominatim: reusing", prev, flush=True)
+        insts = pd.read_parquet(prev)
+        meta["nominatim_reused"] = True
+    else:
+        print("Nominatim ...", flush=True)
+        insts = geocode_insts(d[d.kind == "inst"][["id", "purpose", "country", "city", "street", "postcode", "name"]])
     print("institutions geocoded:", round(insts.lat.notna().mean(), 4), flush=True)
 
     pts = d[d.kind == "pt"][["id", "lat", "lon"]].astype({"lat": float, "lon": float}).assign(src="release")
@@ -198,7 +240,8 @@ def main(inp: Path, out: Path) -> None:
     cities.to_parquet(out / "city_geocodes.parquet", index=False)
     insts.to_parquet(out / "inst_geocodes.parquet", index=False)
     allp.to_parquet(out / "nuts_points.parquet", index=False)
-    meta.update({"cities_matched": float(cities.lat.notna().mean()), "insts_geocoded": float(insts.lat.notna().mean())})
+    meta.update({"cities_matched": float(cities.lat.notna().mean()), "insts_geocoded": float(insts.lat.notna().mean()),
+                 "city_match_counts": cities.match.fillna("none").value_counts().to_dict()})
     (out / "geo_release.json").write_text(json.dumps(meta, indent=1))
     print(json.dumps(meta, indent=1))
 
