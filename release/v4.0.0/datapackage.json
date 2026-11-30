@@ -2,7 +2,7 @@
  "profile": "data-package",
  "name": "erasmus-mobility-network",
  "version": "4.0.0",
- "title": "The Erasmus mobility network of European higher education institutions, 2008-2024",
+ "title": "A linked multilayer network of Erasmus mobility between European higher education institutions, 2008-2024",
  "description": "Multilayer, longitudinal and spatial network of Erasmus (LLP 2008/09-2013/14) and Erasmus+ (2014-2024) mobility between European higher education institutions, linked to ECHE, ETER/EHESO and ROR.",
  "licenses": [
   {
@@ -13,14 +13,6 @@
  "contributors": [
   {
    "title": "László Gadár",
-   "role": "author"
-  },
-  {
-   "title": "Zsolt T. Kosztyán",
-   "role": "author"
-  },
-  {
-   "title": "András Telcs",
    "role": "author"
   },
   {
@@ -48,6 +40,18 @@
   {
    "title": "Overture Maps",
    "path": "https://overturemaps.org"
+  },
+  {
+   "title": "GeoNames",
+   "path": "https://www.geonames.org"
+  },
+  {
+   "title": "OpenStreetMap Nominatim",
+   "path": "https://nominatim.openstreetmap.org"
+  },
+  {
+   "title": "GISCO NUTS (© EuroGeographics)",
+   "path": "https://ec.europa.eu/eurostat/web/gisco"
   }
  ],
  "resources": [
@@ -161,17 +165,7 @@
      {
       "name": "coord_source",
       "type": "string",
-      "description": "Source of the coordinates: ETER | 2020 release | ROR (city level)."
-     },
-     {
-      "name": "nuts2",
-      "type": "string",
-      "description": "NUTS 2 code (ETER)."
-     },
-     {
-      "name": "nuts3",
-      "type": "string",
-      "description": "NUTS 3 code (ETER)."
+      "description": "Source of the coordinates: ETER | 2020 release | 2020 release (ETER coordinate far from city) | ROR (city level) | Nominatim (address/postcode/name) | GeoNames (city)."
      },
      {
       "name": "eter_legal_status",
@@ -207,6 +201,46 @@
       "name": "alliance_call_year",
       "type": "number",
       "description": "First year in which ETER/EHESO records membership of the alliance."
+     },
+     {
+      "name": "coord_precision",
+      "type": "string",
+      "description": "Precision of the coordinates: institution | address | postcode | city."
+     },
+     {
+      "name": "coord_check",
+      "type": "string",
+      "description": "Flag of a coordinate check: far_from_city (more than 30 km from the GeoNames point of the city, no closer alternative) | nuts_country_differs (the point falls in a NUTS region of another country)."
+     },
+     {
+      "name": "nuts3_2021",
+      "type": "string",
+      "description": "NUTS 3 code, 2021 classification."
+     },
+     {
+      "name": "nuts2_2021",
+      "type": "string",
+      "description": "NUTS 2 code, 2021 classification."
+     },
+     {
+      "name": "nuts3_2024",
+      "type": "string",
+      "description": "NUTS 3 code, 2024 classification."
+     },
+     {
+      "name": "nuts2_2024",
+      "type": "string",
+      "description": "NUTS 2 code, 2024 classification."
+     },
+     {
+      "name": "nuts1_2021",
+      "type": "string",
+      "description": "NUTS 1 code, 2021 classification (point in polygon, GISCO 1:1 million)."
+     },
+     {
+      "name": "nuts_basis",
+      "type": "string",
+      "description": "How the NUTS codes were assigned: point (point in polygon) | country (single NUTS 2 region; organisations without a located city in CY, EE, IS, LI, LU, LV, ME, MK, MT)."
      },
      {
       "name": "poi_bar_1000m",
@@ -312,6 +346,61 @@
       "name": "r_harmonised",
       "type": "string",
       "description": "Harmonised identifier of the receiving node."
+     },
+     {
+      "name": "participants_high_confidence",
+      "type": "integer",
+      "description": "Participants whose sending and receiving organisations were both linked by an Erasmus code (LLP), an exact name, an explicit acronym or strong fuzzy match, or the structural step (tiers L, A, B, S)."
+     },
+     {
+      "name": "distance_km",
+      "type": "number",
+      "description": "Great-circle distance between the coordinates of the two nodes (km)."
+     }
+    ]
+   }
+  },
+  {
+   "name": "edges_yearly_field",
+   "path": "edges_yearly_field.parquet",
+   "format": "parquet",
+   "description": "Directed weighted edges per academic year, layer, dimension and broad field of education.",
+   "schema": {
+    "fields": [
+     {
+      "name": "academic_year",
+      "type": "string",
+      "description": "Academic year of the start of mobility (a year starts on 1 June), e.g. 2014/15."
+     },
+     {
+      "name": "layer",
+      "type": "string",
+      "description": "SMS student mobility for studies | SMT student traineeship | STA staff teaching | STT staff training."
+     },
+     {
+      "name": "dimension",
+      "type": "string",
+      "description": "intra (between programme countries) | international (to/from partner countries)."
+     },
+     {
+      "name": "field_h",
+      "type": "string",
+      "description": "Harmonised broad field (ISCED 1997 groups)."
+     },
+     {
+      "name": "s_node",
+      "type": "string",
+      "description": "Sending node."
+     },
+     {
+      "name": "r_node",
+      "type": "string",
+      "description": "Receiving node."
+     },
+     {
+      "name": "participants",
+      "type": "integer",
+      "description": "Number of participants."
      }
     ]
    }
@@ -545,6 +634,16 @@
       "name": "participants",
       "type": "integer",
       "description": "Number of participants."
+     },
+     {
+      "name": "s_tier",
+      "type": "string",
+      "description": "Linkage tier of the sending organisation: L Erasmus code (LLP), A, B, C, S (see linkage_audit), empty if unresolved."
+     },
+     {
+      "name": "r_tier",
+      "type": "string",
+      "description": "Linkage tier of the receiving organisation."
      }
     ]
    }
@@ -590,6 +689,42 @@
    "path": "network_persistence_sms.csv",
    "format": "csv",
    "description": "Persistence of institution pairs between years (SMS)."
+  },
+  {
+   "name": "country_year",
+   "path": "country_year.csv",
+   "format": "csv",
+   "description": "Participants sent and received per country, academic year, layer and dimension."
+  },
+  {
+   "name": "enrichment_summary",
+   "path": "enrichment_summary.json",
+   "format": "json",
+   "description": "Statistics of the geographic enrichment and of the high-confidence links."
+  },
+  {
+   "name": "multilayer_overlap",
+   "path": "analysis/multilayer_overlap.csv",
+   "format": "csv",
+   "description": "Jaccard overlap of institution pairs between layers, per academic year."
+  },
+  {
+   "name": "multilayer_staff_lead",
+   "path": "analysis/multilayer_staff_lead.csv",
+   "format": "csv",
+   "description": "New student links preceded by a staff link in the previous year: probabilities and lift."
+  },
+  {
+   "name": "multilayer_persistence",
+   "path": "analysis/multilayer_persistence.csv",
+   "format": "csv",
+   "description": "Persistence of student links with and without a staff link in the same year."
+  },
+  {
+   "name": "multilayer_participation",
+   "path": "analysis/multilayer_participation.csv",
+   "format": "csv",
+   "description": "Multiplex participation coefficient of institutions, per academic year."
   }
  ]
 }
