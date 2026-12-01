@@ -1,6 +1,8 @@
 # A linked multilayer network of Erasmus mobility between European higher education institutions, 2008–2024
 
-**Release 4.0.0** · data: [Zenodo, doi:10.5281/zenodo.XXXXXXX](https://doi.org/10.5281/zenodo.XXXXXXX) · code: this repository · [dashboard](https://complexsystemsintelligence.github.io/erasmus-network/) · [demo notebook](demo/erasmus_regional_multilayer_demo.ipynb)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24703413.svg)](https://doi.org/10.5281/zenodo.24703413)
+
+**Release 4.0.0** · data: [Zenodo, doi:10.5281/zenodo.24703413](https://doi.org/10.5281/zenodo.24703413) · code: this repository · [dashboard](https://complexsystemsintelligence.github.io/erasmus-network/) · [demo notebook](demo/erasmus_regional_multilayer_demo.ipynb)
 
 Students and staff exchanged between European higher education institutions (HEIs) from the
 academic year 2008/09 to 2024/25: the LLP Erasmus programme and both Erasmus+ programme periods
@@ -46,7 +48,7 @@ mobility network.* Scientific Data 7, 41 (2020), <https://doi.org/10.1038/s41597
 
 ## Files of the release
 
-The archived release is a Zenodo record of its own (doi:10.5281/zenodo.XXXXXXX). It contains the release as one
+The archived release is a Zenodo record of its own (doi:10.5281/zenodo.24703413). It contains the release as one
 archive, a snapshot of this code, the code book and the schema. The 2020 release remains on Mendeley Data
 (<https://doi.org/10.17632/vnxdvh6998.3>). A working copy of the same files is on the
 [`data` branch](../../tree/data/release/v4.0.0) (Parquet; node table also as CSV).
@@ -122,7 +124,7 @@ The Python package `erasmusnet` (`src/erasmusnet`) contains the harmonisation (`
 ## How to cite
 
 Gadár, L. & Abonyi, J. *A linked multilayer network of Erasmus mobility between European higher education
-institutions, 2008–2024.* Zenodo (2026), <https://doi.org/10.5281/zenodo.XXXXXXX>.
+institutions, 2008–2024.* Zenodo (2026), <https://doi.org/10.5281/zenodo.24703413>.
 
 ## Licence
 

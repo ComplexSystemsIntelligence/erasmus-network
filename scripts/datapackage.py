@@ -10,7 +10,9 @@ from pathlib import Path
 import pyarrow.parquet as pq
 
 rel = Path(sys.argv[1])
-VERSION = json.loads((rel / "release_summary.json").read_text())["version"]
+SUMMARY = json.loads((rel / "release_summary.json").read_text())
+VERSION = SUMMARY["version"]
+DOI = SUMMARY.get("doi")
 
 DESC = {
     # nodes
@@ -130,6 +132,7 @@ for f, d in (("crosswalk_identifiers.csv", "Erasmus code, PIC, OID, ETER, ROR, G
         res.append({"name": Path(f).stem, "path": f, "format": f.rsplit(".", 1)[1], "description": d})
 pkg = {
     "profile": "data-package", "name": "erasmus-mobility-network", "version": VERSION,
+    **({"id": f"https://doi.org/{DOI}"} if DOI else {}),
     "title": "A linked multilayer network of Erasmus mobility between European higher education institutions, 2008-2024",
     "description": "Multilayer, longitudinal and spatial network of Erasmus (LLP 2008/09-2013/14) and Erasmus+ (2014-2024) "
                    "mobility between European higher education institutions, linked to ECHE, ETER/EHESO and ROR.",
@@ -146,7 +149,8 @@ pkg = {
 }
 (rel / "datapackage.json").write_text(json.dumps(pkg, indent=1, ensure_ascii=False))
 lines = [f"# Code book — Erasmus mobility network v{VERSION}", "",
-         "Generated from the release files by `scripts/datapackage.py`.", ""]
+         "Generated from the release files by `scripts/datapackage.py`."
+         + (f" Data: Gadár, L. & Abonyi, J. (2026), Zenodo, https://doi.org/{DOI}." if DOI else ""), ""]
 for r in res:
     lines += [f"## {r['name']}", "", r["description"], ""]
     if "schema" in r:
