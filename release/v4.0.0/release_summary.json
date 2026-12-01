@@ -23,5 +23,7 @@
  "participants": 5618639,
  "nodes": 333348,
  "hei_nodes": 9792,
- "edges": 2617505
+ "edges": 2617505,
+ "doi": "10.5281/zenodo.24703413",
+ "concept_doi": "10.5281/zenodo.24703412"
 }

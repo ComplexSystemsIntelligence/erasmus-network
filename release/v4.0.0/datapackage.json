@@ -2,6 +2,7 @@
  "profile": "data-package",
  "name": "erasmus-mobility-network",
  "version": "4.0.0",
+ "id": "https://doi.org/10.5281/zenodo.24703413",
  "title": "A linked multilayer network of Erasmus mobility between European higher education institutions, 2008-2024",
  "description": "Multilayer, longitudinal and spatial network of Erasmus (LLP 2008/09-2013/14) and Erasmus+ (2014-2024) mobility between European higher education institutions, linked to ECHE, ETER/EHESO and ROR.",
  "licenses": [

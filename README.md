@@ -1,7 +1,7 @@
 # Data branch of `erasmus-network`
 
 * `release/v4.0.0/` – working copy of release 4.0.0. The archived, citable release is the Zenodo record
-  <https://doi.org/10.5281/zenodo.XXXXXXX>; please cite that DOI.
+  <https://doi.org/10.5281/zenodo.24703413>; please cite that DOI.
 * `source/` – provenance only: `manifest.json` (URL, size, SHA-256 checksum and retrieval date of every source file),
   `acquire.log`, the ROR and Overture release identifiers, the HEI coordinates used for the point-of-interest step and
   the Overture point-of-interest counts. Third-party source files are not redistributed; `scripts/acquire.py` on the

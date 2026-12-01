@@ -1,6 +1,6 @@
 # Code book — Erasmus mobility network v4.0.0
 
-Generated from the release files by `scripts/datapackage.py`.
+Generated from the release files by `scripts/datapackage.py`. Data: Gadár, L. & Abonyi, J. (2026), Zenodo, https://doi.org/10.5281/zenodo.24703413.
 
 ## nodes
 
